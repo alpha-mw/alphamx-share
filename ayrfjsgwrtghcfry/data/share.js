@@ -10,19 +10,19 @@ window.ALPHAMX_SHARE={
  "mode_label": "实盘",
  "performance": {
   "kind": "mtm_close",
-  "label": "两户正式持仓 · A股按 12/3 收盘（12/3 为参考暂定值 待定账覆盖；02513 结算比率暂估 待公布后校正；统一净值与回撤为参考待核 桶A暂停新买 限制未解除） · 美股按 12/3 美东收盘价计",
-  "methodology": "两户均为正式持仓口径。A股市场持仓以 PM 台账为准，按 12/3 收盘价计（12/3 为参考暂定值 待定账覆盖；02513 结算比率暂估 待公布后校正；统一净值与回撤为参考待核 桶A暂停新买 限制未解除）（11/10 港股通 02513 买入已按未交收明细回冲入账；300502 新易盛 余仓 11/3 清仓已入账；GC001 10/28–10/30、11/2–11/3 未回报、按未做暂记，现金留活期；费用按台账单列）。美股市场持仓以 PM 台账（12/3 美东收盘定账 + LMT 减半成交入账；SGOV 现金等价按市价法、分红按扣 10% 税后入账）为准，个股与配置仓 ETF 按 12/3 美东收盘价计，NVDA 已按收盘价计，SGOV 现金等价账面值随台账（按 12/3 美东收盘定账）。GEV GE Vernova 未建；未成交挂单不计。汇率：人民币中间价 前值（2026-12-03）；历史点保留当日所用汇率。⚑ 10/6 汇率口径切换属计量口径变化、非投资收益；回撤高点按 10/6 起序列计。现金口径（v1.2）：每户现金 = 活期 + 现金等价，净值只计一次。"
+  "label": "两户正式持仓 · A股按 12/4 收盘（12/4 为参考暂定值 待定账覆盖；02513 结算比率暂估 待公布后校正；统一净值与回撤为参考待核 桶A暂停新买 限制未解除） · 美股按 12/3 美东收盘价计",
+  "methodology": "两户均为正式持仓口径。A股市场持仓以 PM 台账为准，按 12/4 收盘价计（12/4 为参考暂定值 待定账覆盖；02513 结算比率暂估 待公布后校正；统一净值与回撤为参考待核 桶A暂停新买 限制未解除）（11/10 港股通 02513 买入已按未交收明细回冲入账；300502 新易盛 余仓 11/3 清仓已入账；GC001 10/28–10/30、11/2–11/3 未回报、按未做暂记，现金留活期；费用按台账单列）。美股市场持仓以 PM 台账（12/3 美东收盘定账 + LMT 减半成交入账；SGOV 现金等价按市价法、分红按扣 10% 税后入账）为准，个股与配置仓 ETF 按 12/3 美东收盘价计，NVDA 已按收盘价计，SGOV 现金等价账面值随台账（按 12/3 美东收盘定账）。GEV GE Vernova 未建；未成交挂单不计。汇率：人民币中间价 2026-12-04（当日口径）；历史点保留当日所用汇率。⚑ 10/6 汇率口径切换属计量口径变化、非投资收益；回撤高点按 10/6 起序列计。现金口径（v1.2）：每户现金 = 活期 + 现金等价，净值只计一次。"
  },
  "fx_constraint": "外汇约束：A股市场资金无法快速划转至美股市场；两户现金各自独立、不可互相抵充。大账仅作合并计量与主题穿透，不假设跨境移资。",
  "unified": {
-  "equity_pct": 45.75,
-  "cash_pct": 54.25,
-  "target_equity_pct": 81.31,
-  "target_cash_pct": 18.69,
-  "dd_pct": -3.55,
-  "nav_index": 97.737,
-  "day_change_pct": 0.097,
-  "vs_capital_pct": -2.231
+  "equity_pct": 44.67,
+  "cash_pct": 55.33,
+  "target_equity_pct": 81.09,
+  "target_cash_pct": 18.91,
+  "dd_pct": -5.46,
+  "nav_index": 95.798,
+  "day_change_pct": -1.889,
+  "vs_capital_pct": -4.169
  },
  "books": [
   {
@@ -30,21 +30,21 @@ window.ALPHAMX_SHARE={
    "subtitle": "方案 α",
    "market": "A股",
    "mode": "live",
-   "share_of_unified_pct": 53.51,
-   "cash_pct": 38.01,
-   "equity_pct": 61.99,
+   "share_of_unified_pct": 52.56,
+   "cash_pct": 39.48,
+   "equity_pct": 60.52,
    "cash_floor_pct": 2,
    "target_equity_pct": 92,
    "target_cash_pct": 8.0,
    "cash_equivalents_pct": 0.0,
-   "vs_capital_pct": -3.84,
+   "vs_capital_pct": -7.408,
    "targets": [
     {
      "code": "300502",
      "name": "新易盛",
      "bucket": "A",
      "weight_pct": 22,
-     "w_unified": 11.77,
+     "w_unified": 11.56,
      "note": ""
     },
     {
@@ -52,7 +52,7 @@ window.ALPHAMX_SHARE={
      "name": "中际旭创",
      "bucket": "A",
      "weight_pct": 18,
-     "w_unified": 9.63,
+     "w_unified": 9.46,
      "note": ""
     },
     {
@@ -60,7 +60,7 @@ window.ALPHAMX_SHARE={
      "name": "工业富联",
      "bucket": "A",
      "weight_pct": 20,
-     "w_unified": 10.7,
+     "w_unified": 10.51,
      "note": ""
     },
     {
@@ -68,7 +68,7 @@ window.ALPHAMX_SHARE={
      "name": "海光信息",
      "bucket": "A",
      "weight_pct": 16,
-     "w_unified": 8.56,
+     "w_unified": 8.41,
      "note": ""
     },
     {
@@ -76,7 +76,7 @@ window.ALPHAMX_SHARE={
      "name": "澜起科技",
      "bucket": "A",
      "weight_pct": 16,
-     "w_unified": 8.56,
+     "w_unified": 8.41,
      "note": ""
     }
    ],
@@ -84,13 +84,13 @@ window.ALPHAMX_SHARE={
     {
      "code": "159981",
      "name": "能源化工期货ETF（建信）",
-     "w_book": 0.6,
+     "w_book": 0.62,
      "w_unified": 0.32
     },
     {
      "code": "159985",
      "name": "豆粕期货ETF（华夏）",
-     "w_book": 0.85,
+     "w_book": 0.86,
      "w_unified": 0.45
     },
     {
@@ -102,93 +102,93 @@ window.ALPHAMX_SHARE={
     {
      "code": "518880",
      "name": "黄金ETF（华安）",
-     "w_book": 1.09,
-     "w_unified": 0.58
+     "w_book": 1.12,
+     "w_unified": 0.59
     },
     {
      "code": "511260",
      "name": "10年国债ETF（国泰）",
-     "w_book": 1.42,
-     "w_unified": 0.76
+     "w_book": 1.47,
+     "w_unified": 0.77
     },
     {
      "code": "002463",
      "name": "沪电股份",
-     "w_book": 54.68,
-     "w_unified": 29.26
+     "w_book": 52.88,
+     "w_unified": 27.8
     },
     {
      "code": "02513.HK",
      "name": "智谱",
-     "w_book": 3.12,
-     "w_unified": 1.67
+     "w_book": 3.33,
+     "w_unified": 1.75
     }
    ],
    "groups": [
     {
      "id": "stock",
      "label": "个股",
-     "w_book": 57.79,
-     "w_unified": 30.92,
-     "upl_pct": 11.65,
+     "w_book": 56.21,
+     "w_unified": 29.55,
+     "upl_pct": 4.566,
      "rows": [
       {
        "code": "002463",
        "name": "沪电股份",
-       "w_book": 54.68,
-       "w_unified": 29.26,
-       "upl_pct": 15.019
+       "w_book": 52.88,
+       "w_unified": 27.8,
+       "upl_pct": 7.119
       },
       {
        "code": "02513.HK",
        "name": "智谱",
-       "w_book": 3.12,
-       "w_unified": 1.67,
-       "upl_pct": -26.246
+       "w_book": 3.33,
+       "w_unified": 1.75,
+       "upl_pct": -24.162
       }
      ]
     },
     {
      "id": "etf",
      "label": "配置仓 ETF",
-     "w_book": 4.19,
-     "w_unified": 2.24,
-     "upl_pct": -4.829,
+     "w_book": 4.31,
+     "w_unified": 2.27,
+     "upl_pct": -5.811,
      "rows": [
       {
        "code": "159981",
        "name": "能源化工期货ETF（建信）",
-       "w_book": 0.6,
+       "w_book": 0.62,
        "w_unified": 0.32,
-       "upl_pct": -4.821
+       "upl_pct": -6.273
       },
       {
        "code": "159985",
        "name": "豆粕期货ETF（华夏）",
-       "w_book": 0.85,
+       "w_book": 0.86,
        "w_unified": 0.45,
-       "upl_pct": -2.039
+       "upl_pct": -4.425
       },
       {
        "code": "510300",
        "name": "沪深300ETF（华泰柏瑞）",
        "w_book": 0.24,
        "w_unified": 0.13,
-       "upl_pct": -5.924
+       "upl_pct": -7.04
       },
       {
        "code": "518880",
        "name": "黄金ETF（华安）",
-       "w_book": 1.09,
-       "w_unified": 0.58,
-       "upl_pct": -13.055
+       "w_book": 1.12,
+       "w_unified": 0.59,
+       "upl_pct": -13.878
       },
       {
        "code": "511260",
        "name": "10年国债ETF（国泰）",
-       "w_book": 1.42,
-       "w_unified": 0.76,
-       "upl_pct": 1.007
+       "w_book": 1.47,
+       "w_unified": 0.77,
+       "upl_pct": 0.982
       }
      ]
     },
@@ -203,15 +203,15 @@ window.ALPHAMX_SHARE={
     {
      "id": "demand_cash",
      "label": "活期现金",
-     "w_book": 38.01,
-     "w_unified": 20.34,
+     "w_book": 39.48,
+     "w_unified": 20.75,
      "upl_pct": null,
      "rows": []
     }
    ],
    "pnl": {
-    "unrealized_pct": 10.358,
-    "total_pct_of_cost": -7.171
+    "unrealized_pct": 3.752,
+    "total_pct_of_cost": -13.777
    }
   },
   {
@@ -219,21 +219,21 @@ window.ALPHAMX_SHARE={
    "subtitle": "v1.2d",
    "market": "美股",
    "mode": "live",
-   "share_of_unified_pct": 46.49,
+   "share_of_unified_pct": 47.44,
    "cash_pct": 63.61,
    "equity_pct": 36.39,
    "cash_floor_pct": 2,
    "target_equity_pct": 69,
    "target_cash_pct": 31.0,
    "cash_equivalents_pct": 31.51,
-   "vs_capital_pct": -0.311,
+   "vs_capital_pct": -0.304,
    "targets": [
     {
      "code": "ETN",
      "name": "Eaton",
      "bucket": "B",
      "weight_pct": 12,
-     "w_unified": 5.58,
+     "w_unified": 5.69,
      "note": ""
     },
     {
@@ -241,7 +241,7 @@ window.ALPHAMX_SHARE={
      "name": "Hubbell",
      "bucket": "B",
      "weight_pct": 10,
-     "w_unified": 4.65,
+     "w_unified": 4.74,
      "note": ""
     },
     {
@@ -249,7 +249,7 @@ window.ALPHAMX_SHARE={
      "name": "Quanta Services",
      "bucket": "B",
      "weight_pct": 10,
-     "w_unified": 4.65,
+     "w_unified": 4.74,
      "note": ""
     },
     {
@@ -257,7 +257,7 @@ window.ALPHAMX_SHARE={
      "name": "GE Vernova",
      "bucket": "C",
      "weight_pct": 12,
-     "w_unified": 5.58,
+     "w_unified": 5.69,
      "note": "继续缓 · 目标 12% 保留 · 10/29 复判"
     },
     {
@@ -265,7 +265,7 @@ window.ALPHAMX_SHARE={
      "name": "Lockheed Martin",
      "bucket": "D",
      "weight_pct": 12,
-     "w_unified": 5.58,
+     "w_unified": 5.69,
      "note": ""
     },
     {
@@ -273,7 +273,7 @@ window.ALPHAMX_SHARE={
      "name": "Northrop Grumman",
      "bucket": "D",
      "weight_pct": 10,
-     "w_unified": 4.65,
+     "w_unified": 4.74,
      "note": ""
     },
     {
@@ -281,7 +281,7 @@ window.ALPHAMX_SHARE={
      "name": "RTX（仅防务）",
      "bucket": "D",
      "weight_pct": 3,
-     "w_unified": 1.39,
+     "w_unified": 1.42,
      "note": "本窗观察仓 3% · 另 3% 挂 · 商用 0%"
     }
    ],
@@ -290,31 +290,31 @@ window.ALPHAMX_SHARE={
      "code": "ETN",
      "name": "Eaton",
      "w_book": 7.14,
-     "w_unified": 3.32
+     "w_unified": 3.39
     },
     {
      "code": "HUBB",
      "name": "Hubbell",
      "w_book": 2.74,
-     "w_unified": 1.27
+     "w_unified": 1.3
     },
     {
      "code": "LMT",
      "name": "Lockheed Martin",
      "w_book": 3.97,
-     "w_unified": 1.85
+     "w_unified": 1.88
     },
     {
      "code": "NOC",
      "name": "Northrop Grumman",
      "w_book": 7.05,
-     "w_unified": 3.28
+     "w_unified": 3.34
     },
     {
      "code": "RTX",
      "name": "RTX（仅防务）",
      "w_book": 3.22,
-     "w_unified": 1.5
+     "w_unified": 1.53
     },
     {
      "code": "PDBC",
@@ -326,75 +326,75 @@ window.ALPHAMX_SHARE={
      "code": "IEF",
      "name": "iShares 7–10年期美债ETF",
      "w_book": 3.45,
-     "w_unified": 1.6
+     "w_unified": 1.63
     },
     {
      "code": "GLD",
      "name": "SPDR 黄金ETF",
      "w_book": 0.69,
-     "w_unified": 0.32
+     "w_unified": 0.33
     },
     {
      "code": "SPYM",
      "name": "SPDR 标普500ETF（SPYM）",
      "w_book": 1.47,
-     "w_unified": 0.68
+     "w_unified": 0.7
     },
     {
      "code": "NVDA",
      "name": "NVIDIA 英伟达",
      "w_book": 6.04,
-     "w_unified": 2.81
+     "w_unified": 2.87
     }
    ],
    "groups": [
     {
      "id": "stock",
      "label": "个股",
-     "w_book": 30.16,
-     "w_unified": 14.02,
+     "w_book": 30.15,
+     "w_unified": 14.3,
      "upl_pct": 1.81,
      "rows": [
       {
        "code": "ETN",
        "name": "Eaton",
        "w_book": 7.14,
-       "w_unified": 3.32,
+       "w_unified": 3.39,
        "upl_pct": -16.699
       },
       {
        "code": "HUBB",
        "name": "Hubbell",
        "w_book": 2.74,
-       "w_unified": 1.27,
+       "w_unified": 1.3,
        "upl_pct": -3.68
       },
       {
        "code": "LMT",
        "name": "Lockheed Martin",
        "w_book": 3.97,
-       "w_unified": 1.85,
+       "w_unified": 1.88,
        "upl_pct": 22.933
       },
       {
        "code": "NOC",
        "name": "Northrop Grumman",
        "w_book": 7.05,
-       "w_unified": 3.28,
+       "w_unified": 3.34,
        "upl_pct": 23.032
       },
       {
        "code": "RTX",
        "name": "RTX（仅防务）",
        "w_book": 3.22,
-       "w_unified": 1.5,
+       "w_unified": 1.53,
        "upl_pct": 12.634
       },
       {
        "code": "NVDA",
        "name": "NVIDIA 英伟达",
        "w_book": 6.04,
-       "w_unified": 2.81,
+       "w_unified": 2.87,
        "upl_pct": -5.451
       }
      ]
@@ -403,7 +403,7 @@ window.ALPHAMX_SHARE={
      "id": "etf",
      "label": "配置仓 ETF",
      "w_book": 6.24,
-     "w_unified": 2.9,
+     "w_unified": 2.96,
      "upl_pct": -6.468,
      "rows": [
       {
@@ -417,21 +417,21 @@ window.ALPHAMX_SHARE={
        "code": "IEF",
        "name": "iShares 7–10年期美债ETF",
        "w_book": 3.45,
-       "w_unified": 1.6,
+       "w_unified": 1.63,
        "upl_pct": 0.994
       },
       {
        "code": "GLD",
        "name": "SPDR 黄金ETF",
        "w_book": 0.69,
-       "w_unified": 0.32,
+       "w_unified": 0.33,
        "upl_pct": -10.374
       },
       {
        "code": "SPYM",
        "name": "SPDR 标普500ETF（SPYM）",
        "w_book": 1.47,
-       "w_unified": 0.68,
+       "w_unified": 0.7,
        "upl_pct": -4.918
       }
      ]
@@ -440,15 +440,15 @@ window.ALPHAMX_SHARE={
      "id": "cash_equiv",
      "label": "现金等价",
      "w_book": 31.51,
-     "w_unified": 14.65,
-     "upl_pct": -0.05,
+     "w_unified": 14.95,
+     "upl_pct": -0.03,
      "rows": [
       {
        "code": "SGOV",
        "name": "iShares 0-3 Month Treasury Bond ETF",
        "w_book": 31.51,
-       "w_unified": 14.65,
-       "upl_pct": -0.05,
+       "w_unified": 14.95,
+       "upl_pct": -0.03,
        "pnl_basis": "盯市"
       }
      ]
@@ -456,15 +456,15 @@ window.ALPHAMX_SHARE={
     {
      "id": "demand_cash",
      "label": "活期现金",
-     "w_book": 32.1,
-     "w_unified": 14.92,
+     "w_book": 32.09,
+     "w_unified": 15.22,
      "upl_pct": null,
      "rows": []
     }
    ],
    "pnl": {
     "unrealized_pct": 0.289,
-    "total_pct_of_cost": -0.86
+    "total_pct_of_cost": -0.842
    }
   }
  ],
@@ -476,12 +476,12 @@ window.ALPHAMX_SHARE={
    "hard_pct": 55,
    "no_add_pct": 52,
    "color": "#f5a524",
-   "current_pct": 33.95,
-   "target_pct": 49.23,
-   "long_term_target_pct": 49.23,
+   "current_pct": 32.64,
+   "target_pct": 48.36,
+   "long_term_target_pct": 48.36,
    "target_note": "",
-   "target_to_no_add": 2.77,
-   "target_to_hard": 5.77,
+   "target_to_no_add": 3.64,
+   "target_to_hard": 6.64,
    "status": "green"
   },
   {
@@ -491,10 +491,10 @@ window.ALPHAMX_SHARE={
    "hard_pct": 16,
    "no_add_pct": 15,
    "color": "#3ea6ff",
-   "current_pct": 4.59,
+   "current_pct": 4.69,
    "target_pct": 11.0,
-   "long_term_target_pct": 14.88,
-   "target_note": "目标 = 方案 3 生效上限：电网冻结约 11% 统一；原长期目标权重口径 14.88%（目标权保留，超出部分推迟、非取消）",
+   "long_term_target_pct": 15.18,
+   "target_note": "目标 = 方案 3 生效上限：电网冻结约 11% 统一；原长期目标权重口径 15.18%（目标权保留，超出部分推迟、非取消）",
    "target_to_no_add": 4.0,
    "target_to_hard": 5.0,
    "status": "green"
@@ -508,8 +508,8 @@ window.ALPHAMX_SHARE={
    "color": "#b48cff",
    "current_pct": 0.0,
    "target_pct": 0.0,
-   "long_term_target_pct": 5.58,
-   "target_note": "目标 = 方案 3 生效上限：GEV 0（1.9pp 机动额度不计，10/29 复判且须按 v1.2 重跑后才可启用）；原长期目标权重口径 5.58%（目标权保留，超出部分推迟、非取消）",
+   "long_term_target_pct": 5.69,
+   "target_note": "目标 = 方案 3 生效上限：GEV 0（1.9pp 机动额度不计，10/29 复判且须按 v1.2 重跑后才可启用）；原长期目标权重口径 5.69%（目标权保留，超出部分推迟、非取消）",
    "target_to_no_add": 5.5,
    "target_to_hard": 6.0,
    "status": "green"
@@ -521,33 +521,33 @@ window.ALPHAMX_SHARE={
    "hard_pct": 14,
    "no_add_pct": 13.5,
    "color": "#2ed3a1",
-   "current_pct": 6.62,
-   "target_pct": 11.62,
-   "long_term_target_pct": 11.62,
+   "current_pct": 6.75,
+   "target_pct": 11.86,
+   "long_term_target_pct": 11.86,
    "target_note": "",
-   "target_to_no_add": 1.88,
-   "target_to_hard": 2.38,
+   "target_to_no_add": 1.64,
+   "target_to_hard": 2.14,
    "status": "green"
   }
  ],
- "outside_buckets_current_pct": 54.84,
- "outside_buckets_target_pct": 28.15,
+ "outside_buckets_current_pct": 55.92,
+ "outside_buckets_target_pct": 28.78,
  "limits": [
   {
    "name": "统一权益（穿透）",
-   "current": 45.75,
-   "target": 81.31,
+   "current": 44.67,
+   "target": 81.09,
    "hard": 88,
    "no_add": 86,
    "dir": "max",
    "unit": "%",
    "note": "v1.2 穿透口径：个股 / 行业·宽基股票 ETF 按 1.0，现金等价按 0；≥86% 不开新名字",
-   "dist_target": 6.69,
+   "dist_target": 6.91,
    "status": "green"
   },
   {
    "name": "A股市场 现金 + 现金等价（分户）",
-   "current": 38.01,
+   "current": 39.48,
    "target": 8.0,
    "hard": 2,
    "no_add": null,
@@ -571,26 +571,26 @@ window.ALPHAMX_SHARE={
   },
   {
    "name": "单票最大（目标: 新易盛）",
-   "current": 29.26,
-   "target": 11.77,
+   "current": 27.8,
+   "target": 11.56,
    "hard": 15,
    "no_add": 13.5,
    "dir": "max",
    "unit": "%",
    "note": "占统一净值",
-   "dist_target": 3.23,
+   "dist_target": 3.44,
    "status": "green"
   },
   {
    "name": "A股市场 单票最大（002463 沪电股份）",
-   "current": 54.68,
-   "target": 54.68,
+   "current": 52.88,
+   "target": 52.88,
    "hard": 28,
    "no_add": 8,
    "dir": "max",
    "unit": "%",
    "note": "v1.3（Maxwell 2026-10-12 19:57 确认）：信心档按挖掘记录认定，无记录一律估值型 8%（占本户净值）；超 8% BLOCK 加仓、存量不强制减；硬顶 A 28% / 美 16% / 统一 15% 照旧；超 8% 加仓 BLOCK：002463 沪电股份",
-   "dist_target": -26.68,
+   "dist_target": -24.88,
    "status": "red"
   },
   {
@@ -607,61 +607,61 @@ window.ALPHAMX_SHARE={
   },
   {
    "name": "A股市场 商品期货 ETF 合计（v1.2 §4.4）",
-   "current": 1.45,
-   "target": 1.45,
+   "current": 1.47,
+   "target": 1.47,
    "hard": 10,
    "no_add": null,
    "dir": "max",
    "unit": "%",
-   "note": "占本户净值；单只 ≤5%（当前最大 0.85%）",
-   "dist_target": 8.55,
+   "note": "占本户净值；单只 ≤5%（当前最大 0.86%）",
+   "dist_target": 8.53,
    "status": "green"
   },
   {
    "name": "其中 新易盛 + 中际旭创（主题 A 子限额）",
    "current": 0.0,
-   "target": 21.4,
+   "target": 21.03,
    "hard": 27,
    "no_add": 24.5,
    "dir": "max",
    "unit": "%",
    "note": "主题 A 子限额",
-   "dist_target": 5.6,
+   "dist_target": 5.97,
    "status": "green"
   },
   {
    "name": "AI 基建合并（主题 A + B + C · v1.1 §4.1）· 目标 = 方案 3 满仓 ≈ 38.1%",
-   "current": 38.54,
+   "current": 37.32,
    "target": 38.1,
    "hard": 45,
    "no_add": 40,
    "dir": "max",
    "unit": "%",
-   "note": "方案 3 生效上限：A 户 α ≤27.1% 统一 · 电网冻结约 11% · GEV 0（1.9pp 预留至 10/29 复判）；v1.2：方案 3 数字只作上限，月度决策穿透合并目标 ≤38%，40%–45% 只停加、>45% 修剪；配置仓纳指 1.0 / 标普 0.30 / A 股宽基 0.10 计入（当前无 ETF 持仓）；按市值 · 国防 D 不计 · 与各桶上限叠加取更严；原长期目标权重口径 69.68%（目标权保留，超出部分推迟、非取消）",
+   "note": "方案 3 生效上限：A 户 α ≤27.1% 统一 · 电网冻结约 11% · GEV 0（1.9pp 预留至 10/29 复判）；v1.2：方案 3 数字只作上限，月度决策穿透合并目标 ≤38%，40%–45% 只停加、>45% 修剪；配置仓纳指 1.0 / 标普 0.30 / A 股宽基 0.10 计入（当前无 ETF 持仓）；按市值 · 国防 D 不计 · 与各桶上限叠加取更严；原长期目标权重口径 69.23%（目标权保留，超出部分推迟、非取消）",
    "dist_target": 6.9,
    "status": "green"
   },
   {
    "name": "主题 A · AI / 光模块 / 高β",
-   "current": 33.95,
-   "target": 49.23,
+   "current": 32.64,
+   "target": 48.36,
    "hard": 55,
    "no_add": 52,
    "dir": "max",
    "unit": "%",
    "note": "占统一净值",
-   "dist_target": 5.77,
+   "dist_target": 6.64,
    "status": "green"
   },
   {
    "name": "主题 B · 电网电气",
-   "current": 4.59,
+   "current": 4.69,
    "target": 11.0,
    "hard": 16,
    "no_add": 15,
    "dir": "max",
    "unit": "%",
-   "note": "占统一净值；目标 = 方案 3 生效上限：电网冻结约 11% 统一；原长期目标权重口径 14.88%（目标权保留，超出部分推迟、非取消）",
+   "note": "占统一净值；目标 = 方案 3 生效上限：电网冻结约 11% 统一；原长期目标权重口径 15.18%（目标权保留，超出部分推迟、非取消）",
    "dist_target": 5.0,
    "status": "green"
   },
@@ -673,31 +673,31 @@ window.ALPHAMX_SHARE={
    "no_add": 5.5,
    "dir": "max",
    "unit": "%",
-   "note": "占统一净值；目标 = 方案 3 生效上限：GEV 0（1.9pp 机动额度不计，10/29 复判且须按 v1.2 重跑后才可启用）；原长期目标权重口径 5.58%（目标权保留，超出部分推迟、非取消）",
+   "note": "占统一净值；目标 = 方案 3 生效上限：GEV 0（1.9pp 机动额度不计，10/29 复判且须按 v1.2 重跑后才可启用）；原长期目标权重口径 5.69%（目标权保留，超出部分推迟、非取消）",
    "dist_target": 6.0,
    "status": "green"
   },
   {
    "name": "主题 D · 国防 backlog",
-   "current": 6.62,
-   "target": 11.62,
+   "current": 6.75,
+   "target": 11.86,
    "hard": 14,
    "no_add": 13.5,
    "dir": "max",
    "unit": "%",
    "note": "占统一净值",
-   "dist_target": 2.38,
+   "dist_target": 2.14,
    "status": "green"
   }
  ],
  "returns": {
-  "since_inception_pct": -2.26,
+  "since_inception_pct": -4.2,
   "max_dd_pct": -8.14,
-  "current_dd_pct": -3.55,
+  "current_dd_pct": -5.46,
   "inception": "2026-10-01",
-  "ladder_state": "green",
-  "day_change_pct": 0.097,
-  "nav_index": 97.737,
+  "ladder_state": "amber",
+  "day_change_pct": -1.889,
+  "nav_index": 95.798,
   "ladder": [
    {
     "level_pct": -8,
@@ -1172,10 +1172,10 @@ window.ALPHAMX_SHARE={
    {
     "date": "2026-12-04",
     "mode": "live",
-    "index": 97.737,
-    "dd_pct": -3.55,
-    "cum_ret_pct": -2.263,
-    "day_change_pct": 0.097
+    "index": 95.798,
+    "dd_pct": -5.46,
+    "cum_ret_pct": -4.202,
+    "day_change_pct": -1.889
    }
   ]
  },
@@ -1304,7 +1304,7 @@ window.ALPHAMX_SHARE={
    97.201,
    97.934,
    97.643,
-   97.737
+   95.798
   ],
   "benchmarks": [
    {
@@ -1370,7 +1370,7 @@ window.ALPHAMX_SHARE={
      93.6813,
      93.5395,
      93.1686,
-     93.1686
+     91.9262
     ],
     "cum_ret_pct": [
      0.0,
@@ -1429,7 +1429,7 @@ window.ALPHAMX_SHARE={
      -6.319,
      -6.46,
      -6.831,
-     -6.831
+     -8.074
     ],
     "has_derived": false,
     "has_holiday_ffill": true
@@ -1497,7 +1497,7 @@ window.ALPHAMX_SHARE={
      78.7519,
      79.237,
      78.6058,
-     78.6058
+     75.084
     ],
     "cum_ret_pct": [
      0.0,
@@ -1556,7 +1556,7 @@ window.ALPHAMX_SHARE={
      -21.248,
      -20.763,
      -21.394,
-     -21.394
+     -24.916
     ],
     "has_derived": false,
     "has_holiday_ffill": true
@@ -1821,8 +1821,8 @@ window.ALPHAMX_SHARE={
    "label_zh": "混合基准（本金加权）",
    "label_en": "Capital-weighted blend",
    "weights": {
-    "A": 54.4025,
-    "US": 45.5975,
+    "A": 54.4033,
+    "US": 45.5967,
     "A_bench": "CSI300",
     "US_bench": "SPX"
    },
@@ -1836,35 +1836,35 @@ window.ALPHAMX_SHARE={
     100.9069,
     100.8048,
     99.9973,
-    100.3591,
-    100.3591,
+    100.359,
+    100.359,
     99.968,
     99.8038,
-    98.5652,
+    98.5651,
     98.0695,
     97.6237,
     97.6237,
     97.8587,
     97.7086,
     97.4723,
-    95.9706,
+    95.9705,
     96.5959,
     96.5959,
     96.8894,
     96.4879,
-    97.0436,
-    96.3785,
-    94.8406,
-    94.8406,
-    95.0029,
-    95.0661,
+    97.0435,
+    96.3784,
+    94.8405,
+    94.8405,
+    95.0028,
+    95.066,
     96.9323,
     95.0913,
     94.4906,
     94.4906,
     95.5429,
     95.4078,
-    96.2006,
+    96.2005,
     95.6433,
     95.1155,
     95.1155,
@@ -1877,14 +1877,14 @@ window.ALPHAMX_SHARE={
     92.4614,
     92.3159,
     91.3882,
-    91.4171,
+    91.417,
     94.1282,
     94.1282,
     95.0491,
     95.0027,
-    94.9081,
-    94.7344,
-    94.7344
+    94.908,
+    94.7343,
+    94.0584
    ],
    "cum_ret_pct": [
     0.0,
@@ -1911,8 +1911,8 @@ window.ALPHAMX_SHARE={
     -3.404,
     -3.111,
     -3.512,
-    -2.956,
-    -3.621,
+    -2.957,
+    -3.622,
     -5.159,
     -5.159,
     -4.997,
@@ -1943,7 +1943,7 @@ window.ALPHAMX_SHARE={
     -4.997,
     -5.092,
     -5.266,
-    -5.266
+    -5.942
    ]
   },
   "comparison": [
@@ -2044,7 +2044,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 97.0675,
     "SPX": 101.8925,
     "NDX": 101.2511,
-    "BLEND_A_US": 100.3591
+    "BLEND_A_US": 100.359
    },
    {
     "date": "2026-10-10",
@@ -2055,7 +2055,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 97.0675,
     "SPX": 101.8925,
     "NDX": 101.2511,
-    "BLEND_A_US": 100.3591
+    "BLEND_A_US": 100.359
    },
    {
     "date": "2026-10-12",
@@ -2088,7 +2088,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 91.4357,
     "SPX": 100.6847,
     "NDX": 98.1944,
-    "BLEND_A_US": 98.5652
+    "BLEND_A_US": 98.5651
    },
    {
     "date": "2026-10-15",
@@ -2165,7 +2165,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 82.1905,
     "SPX": 99.9606,
     "NDX": 94.9417,
-    "BLEND_A_US": 95.9706
+    "BLEND_A_US": 95.9705
    },
    {
     "date": "2026-10-23",
@@ -2220,7 +2220,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 84.036,
     "SPX": 101.0113,
     "NDX": 97.7431,
-    "BLEND_A_US": 97.0436
+    "BLEND_A_US": 97.0435
    },
    {
     "date": "2026-10-29",
@@ -2231,7 +2231,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 80.2988,
     "SPX": 100.7036,
     "NDX": 96.3967,
-    "BLEND_A_US": 96.3785
+    "BLEND_A_US": 96.3784
    },
    {
     "date": "2026-10-30",
@@ -2242,7 +2242,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 76.983,
     "SPX": 98.8733,
     "NDX": 93.0603,
-    "BLEND_A_US": 94.8406
+    "BLEND_A_US": 94.8405
    },
    {
     "date": "2026-10-31",
@@ -2253,7 +2253,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 76.983,
     "SPX": 98.8733,
     "NDX": 93.0603,
-    "BLEND_A_US": 94.8406
+    "BLEND_A_US": 94.8405
    },
    {
     "date": "2026-11-02",
@@ -2264,7 +2264,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 78.4205,
     "SPX": 98.3689,
     "NDX": 91.7652,
-    "BLEND_A_US": 95.0029
+    "BLEND_A_US": 95.0028
    },
    {
     "date": "2026-11-03",
@@ -2275,7 +2275,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 76.282,
     "SPX": 98.7278,
     "NDX": 92.3896,
-    "BLEND_A_US": 95.0661
+    "BLEND_A_US": 95.066
    },
    {
     "date": "2026-11-04",
@@ -2352,7 +2352,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 82.0364,
     "SPX": 99.386,
     "NDX": 93.0256,
-    "BLEND_A_US": 96.2006
+    "BLEND_A_US": 96.2005
    },
    {
     "date": "2026-11-12",
@@ -2495,7 +2495,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 69.8447,
     "SPX": 93.6911,
     "NDX": 85.3953,
-    "BLEND_A_US": 91.4171
+    "BLEND_A_US": 91.417
    },
    {
     "date": "2026-11-27",
@@ -2550,7 +2550,7 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 79.237,
     "SPX": 96.5409,
     "NDX": 89.7251,
-    "BLEND_A_US": 94.9081
+    "BLEND_A_US": 94.908
    },
    {
     "date": "2026-12-03",
@@ -2561,18 +2561,18 @@ window.ALPHAMX_SHARE={
     "CHINEXT": 78.6058,
     "SPX": 96.6025,
     "NDX": 90.5232,
-    "BLEND_A_US": 94.7344
+    "BLEND_A_US": 94.7343
    },
    {
     "date": "2026-12-04",
-    "portfolio": 97.737,
-    "A_book": 96.1599,
-    "US_book": 99.6893,
-    "CSI300": 93.1686,
-    "CHINEXT": 78.6058,
+    "portfolio": 95.798,
+    "A_book": 92.592,
+    "US_book": 99.6955,
+    "CSI300": 91.9262,
+    "CHINEXT": 75.084,
     "SPX": 96.6025,
     "NDX": 90.5232,
-    "BLEND_A_US": 94.7344
+    "BLEND_A_US": 94.0584
    }
   ],
   "per_book": [
@@ -2636,7 +2636,7 @@ window.ALPHAMX_SHARE={
      95.7462,
      96.712,
      96.1599,
-     96.1599
+     92.592
     ],
     "benchmark_id": "CSI300",
     "benchmark_label": "沪深300",
@@ -2697,13 +2697,13 @@ window.ALPHAMX_SHARE={
      93.6813,
      93.5395,
      93.1686,
-     93.1686
+     91.9262
     ],
     "relative": {
-     "excess_total_pct": 2.991,
-     "tracking_error_ann_pct": 26.448,
+     "excess_total_pct": 0.666,
+     "tracking_error_ann_pct": 26.944,
      "up_capture": 2.207,
-     "down_capture": 1.581,
+     "down_capture": 1.658,
      "n_paired_returns": 56,
      "sample_note": null
     }
@@ -2768,7 +2768,7 @@ window.ALPHAMX_SHARE={
      98.9808,
      99.4214,
      99.4815,
-     99.6893
+     99.6955
     ],
     "benchmark_id": "SPX",
     "benchmark_label": "标普500",
@@ -2832,7 +2832,7 @@ window.ALPHAMX_SHARE={
      96.6025
     ],
     "relative": {
-     "excess_total_pct": 3.087,
+     "excess_total_pct": 3.093,
      "tracking_error_ann_pct": 20.025,
      "up_capture": 0.009,
      "down_capture": -0.016,
@@ -2845,10 +2845,10 @@ window.ALPHAMX_SHARE={
    {
     "benchmark_id": "CSI300",
     "benchmark_label": "沪深300",
-    "excess_total_pct": 4.568,
-    "tracking_error_ann_pct": 16.683,
+    "excess_total_pct": 3.872,
+    "tracking_error_ann_pct": 16.737,
     "up_capture": 1.214,
-    "down_capture": 0.88,
+    "down_capture": 0.914,
     "n_paired_returns": 56,
     "sample_note": null,
     "excess_index_pts": [
@@ -2908,16 +2908,16 @@ window.ALPHAMX_SHARE={
      3.52,
      4.394,
      4.474,
-     4.568
+     3.872
     ]
    },
    {
     "benchmark_id": "CHINEXT",
     "benchmark_label": "创业板指",
-    "excess_total_pct": 19.131,
-    "tracking_error_ann_pct": 36.013,
+    "excess_total_pct": 20.714,
+    "tracking_error_ann_pct": 36.313,
     "up_capture": 0.317,
-    "down_capture": 0.236,
+    "down_capture": 0.248,
     "n_paired_returns": 56,
     "sample_note": null,
     "excess_index_pts": [
@@ -2977,14 +2977,14 @@ window.ALPHAMX_SHARE={
      18.449,
      18.697,
      19.037,
-     19.131
+     20.714
     ]
    },
    {
     "benchmark_id": "SPX",
     "benchmark_label": "标普500",
-    "excess_total_pct": 1.134,
-    "tracking_error_ann_pct": 20.811,
+    "excess_total_pct": -0.804,
+    "tracking_error_ann_pct": 21.194,
     "up_capture": 0.348,
     "down_capture": 0.39,
     "n_paired_returns": 56,
@@ -3046,14 +3046,14 @@ window.ALPHAMX_SHARE={
      0.622,
      1.393,
      1.04,
-     1.134
+     -0.805
     ]
    },
    {
     "benchmark_id": "NDX",
     "benchmark_label": "纳指100",
-    "excess_total_pct": 7.214,
-    "tracking_error_ann_pct": 28.871,
+    "excess_total_pct": 5.275,
+    "tracking_error_ann_pct": 29.18,
     "up_capture": 0.323,
     "down_capture": 0.301,
     "n_paired_returns": 56,
@@ -3115,16 +3115,16 @@ window.ALPHAMX_SHARE={
      6.964,
      8.209,
      7.12,
-     7.214
+     5.275
     ]
    },
    {
     "benchmark_id": "BLEND_A_US",
     "benchmark_label": "混合基准（本金加权）",
-    "excess_total_pct": 3.003,
-    "tracking_error_ann_pct": 15.315,
+    "excess_total_pct": 1.74,
+    "tracking_error_ann_pct": 15.533,
     "up_capture": 0.787,
-    "down_capture": 0.651,
+    "down_capture": 0.725,
     "n_paired_returns": 56,
     "sample_note": null,
     "excess_index_pts": [
@@ -3147,13 +3147,13 @@ window.ALPHAMX_SHARE={
      -0.887,
      -0.827,
      -0.42,
-     0.563,
+     0.564,
      -0.159,
      -0.128,
      -0.916,
      -0.254,
-     -0.301,
-     0.043,
+     -0.3,
+     0.044,
      1.525,
      1.114,
      1.046,
@@ -3184,7 +3184,7 @@ window.ALPHAMX_SHARE={
      2.198,
      3.026,
      2.909,
-     3.003
+     1.74
     ]
    }
   ],
@@ -3196,14 +3196,14 @@ window.ALPHAMX_SHARE={
     "cal_days": 64,
     "sample_insufficient": false,
     "sample_note": null,
-    "total_return_pct": -2.263,
-    "ann_return_pct": -9.788,
-    "ann_vol_pct": 18.495,
-    "sharpe": -0.529,
+    "total_return_pct": -4.202,
+    "ann_return_pct": -17.566,
+    "ann_vol_pct": 18.899,
+    "sharpe": -0.93,
     "max_dd_pct": -8.142,
-    "calmar": -1.202,
-    "win_rate_pct": 42.86,
-    "period_vol_pct": 1.165,
+    "calmar": -2.158,
+    "win_rate_pct": 41.07,
+    "period_vol_pct": 1.19,
     "rf_annual_pct": 0.0,
     "rf_note": "无风险利率假设 = 0（样本短时不作中国/美债拆分）"
    },
@@ -3214,14 +3214,14 @@ window.ALPHAMX_SHARE={
     "cal_days": 64,
     "sample_insufficient": false,
     "sample_note": null,
-    "total_return_pct": -3.84,
-    "ann_return_pct": -16.156,
-    "ann_vol_pct": 31.691,
-    "sharpe": -0.51,
+    "total_return_pct": -7.408,
+    "ann_return_pct": -29.274,
+    "ann_vol_pct": 32.612,
+    "sharpe": -0.898,
     "max_dd_pct": -13.837,
-    "calmar": -1.168,
+    "calmar": -2.116,
     "win_rate_pct": 33.93,
-    "period_vol_pct": 1.996,
+    "period_vol_pct": 2.054,
     "rf_annual_pct": 0.0,
     "rf_note": "无风险利率假设 = 0（样本短时不作中国/美债拆分）"
    },
@@ -3232,12 +3232,12 @@ window.ALPHAMX_SHARE={
     "cal_days": 64,
     "sample_insufficient": false,
     "sample_note": null,
-    "total_return_pct": -0.311,
-    "ann_return_pct": -1.391,
-    "ann_vol_pct": 11.046,
-    "sharpe": -0.126,
+    "total_return_pct": -0.305,
+    "ann_return_pct": -1.363,
+    "ann_vol_pct": 11.047,
+    "sharpe": -0.123,
     "max_dd_pct": -5.651,
-    "calmar": -0.246,
+    "calmar": -0.241,
     "win_rate_pct": 41.07,
     "period_vol_pct": 0.696,
     "rf_annual_pct": 0.0,
@@ -3250,14 +3250,14 @@ window.ALPHAMX_SHARE={
     "cal_days": 64,
     "sample_insufficient": false,
     "sample_note": null,
-    "total_return_pct": -5.266,
-    "ann_return_pct": -21.606,
-    "ann_vol_pct": 13.911,
-    "sharpe": -1.553,
+    "total_return_pct": -5.942,
+    "ann_return_pct": -24.092,
+    "ann_vol_pct": 13.97,
+    "sharpe": -1.725,
     "max_dd_pct": -10.342,
-    "calmar": -2.089,
+    "calmar": -2.33,
     "win_rate_pct": 30.36,
-    "period_vol_pct": 0.876,
+    "period_vol_pct": 0.88,
     "rf_annual_pct": 0.0,
     "rf_note": "无风险利率假设 = 0（样本短时不作中国/美债拆分）"
    },
@@ -3268,14 +3268,14 @@ window.ALPHAMX_SHARE={
     "cal_days": 64,
     "sample_insufficient": false,
     "sample_note": null,
-    "total_return_pct": -6.831,
-    "ann_return_pct": -27.27,
-    "ann_vol_pct": 15.09,
-    "sharpe": -1.807,
+    "total_return_pct": -8.074,
+    "ann_return_pct": -31.534,
+    "ann_vol_pct": 15.3,
+    "sharpe": -2.061,
     "max_dd_pct": -10.542,
-    "calmar": -2.587,
+    "calmar": -2.991,
     "win_rate_pct": 32.14,
-    "period_vol_pct": 0.951,
+    "period_vol_pct": 0.964,
     "rf_annual_pct": 0.0,
     "rf_note": "无风险利率假设 = 0（样本短时不作中国/美债拆分）"
    },
@@ -3286,14 +3286,14 @@ window.ALPHAMX_SHARE={
     "cal_days": 64,
     "sample_insufficient": false,
     "sample_note": null,
-    "total_return_pct": -21.394,
-    "ann_return_pct": -66.151,
-    "ann_vol_pct": 44.914,
-    "sharpe": -1.473,
+    "total_return_pct": -24.916,
+    "ann_return_pct": -72.46,
+    "ann_vol_pct": 45.72,
+    "sharpe": -1.585,
     "max_dd_pct": -30.354,
-    "calmar": -2.179,
+    "calmar": -2.387,
     "win_rate_pct": 25.0,
-    "period_vol_pct": 2.829,
+    "period_vol_pct": 2.88,
     "rf_annual_pct": 0.0,
     "rf_note": "无风险利率假设 = 0（样本短时不作中国/美债拆分）"
    },
@@ -3355,7 +3355,7 @@ window.ALPHAMX_SHARE={
  "credit_gate": {
   "name": "信用联动 STOP 闸",
   "state": "允许",
-  "status_as_of": "2026-12-03",
+  "status_as_of": "2026-12-04",
   "baskets": [
    "A股 AI 篮子",
    "美股电网篮子"
@@ -3366,35 +3366,35 @@ window.ALPHAMX_SHARE={
     "id": "HY",
     "name": "美国 HY OAS（ICE BofA 高收益债利差，FRED BAMLH0A0HYM2）",
     "status": "正常",
-    "current_date": "2026-12-01",
+    "current_date": "2026-12-02",
     "reading_missing": false
    },
    {
     "id": "CCC",
     "name": "美国 CCC OAS（ICE BofA CCC 级利差，FRED BAMLH0A3HYC）",
     "status": "正常",
-    "current_date": "2026-12-01",
+    "current_date": "2026-12-02",
     "reading_missing": false
    },
    {
     "id": "CRWV2031",
     "name": "CRWV CoreWeave 9.75% 2031 无担保债 YTM（CUSIP U2069EAC4）",
     "status": "预警",
-    "current_date": "2026-12-02",
+    "current_date": "2026-12-03",
     "reading_missing": false
    },
    {
     "id": "ORNN_H100",
     "name": "Ornn GPU 租金指数（H100 SXM）",
     "status": "正常",
-    "current_date": "2026-12-01",
+    "current_date": "2026-12-02",
     "reading_missing": false
    },
    {
     "id": "ORNN_B200",
     "name": "Ornn GPU 租金指数（B200）",
     "status": "正常",
-    "current_date": "2026-12-01",
+    "current_date": "2026-12-02",
     "reading_missing": false
    }
   ]
