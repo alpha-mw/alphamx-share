@@ -82,8 +82,69 @@
     return String(name || "")
       .replace(/[（(]目标[:：][^）)]*[）)]/g, "")
       .replace(/\s*·\s*目标\s*=\s*[^·]*$/g, "")
-      .replace(/\s{2,}/g, " ")
+      .replace(/A股市场/g, "A股组合").replace(/美股市场/g, "美股组合").replace(/\s{2,}/g, " ")
       .trim();
+  }
+
+  function bookTitle(b) {
+    if (b == null) return "";
+    if (typeof b === "string") {
+      return b.replace(/A股市场/g, "A股组合").replace(/美股市场/g, "美股组合");
+    }
+    const id = b.id || b.book;
+    const market = b.market || "";
+    if (id === "A" || market === "A股" || market === "A" || market === "CN" || market === "CN_A") return "A股组合";
+    if (id === "US" || market === "美股" || market === "US") return "美股组合";
+    const lab = String(b.label || b.label_zh || "");
+    if (lab.indexOf("A股") === 0) return "A股组合";
+    if (lab.indexOf("美股") === 0) return "美股组合";
+    return lab;
+  }
+
+  const BENCH_TOGGLE_ITEMS = [
+    { id: "BLEND_A_US", label: "混合基准（本金加权）", group: "统一" },
+    { id: "CSI300", label: "沪深300", group: "A股" },
+    { id: "CHINEXT", label: "创业板指", group: "A股" },
+    { id: "STAR50", label: "科创50", group: "A股" },
+    { id: "SPX", label: "标普500", group: "美股" },
+    { id: "NDX", label: "纳指100", group: "美股" },
+    { id: "IXIC", label: "纳指综指", group: "美股" },
+  ];
+  const BENCH_TOGGLE_DEFAULTS = { BLEND_A_US: true, CSI300: true, SPX: true, CHINEXT: false, STAR50: false, NDX: false, IXIC: false };
+
+  function benchStorageKey() {
+    return window.ALPHAMX_SHARE ? "amx-bench-on-share" : "amx-bench-on-private";
+  }
+  function benchOn() {
+    const on = Object.assign({}, BENCH_TOGGLE_DEFAULTS);
+    try {
+      const raw = localStorage.getItem(benchStorageKey());
+      if (raw) Object.assign(on, JSON.parse(raw));
+    } catch (e) {}
+    return on;
+  }
+  function setBenchOn(id, value) {
+    const on = benchOn();
+    on[id] = !!value;
+    try { localStorage.setItem(benchStorageKey(), JSON.stringify(on)); } catch (e) {}
+    return on;
+  }
+  function benchSelectedLabels(on, ids) {
+    return BENCH_TOGGLE_ITEMS.filter(x => ids.indexOf(x.id) >= 0 && on[x.id]).map(x => x.label).join(" · ");
+  }
+
+  function benchToggleHTML() {
+    const on = benchOn();
+    const groups = ["统一", "A股", "美股"];
+    const rows = groups.map(g => {
+      const items = BENCH_TOGGLE_ITEMS.filter(x => x.group === g).map(x => {
+        const checked = on[x.id] ? " checked" : "";
+        const cls = on[x.id] ? "on" : "";
+        return `<label class="${cls}"><input type="checkbox" data-bench="${x.id}"${checked}>${esc(x.label)}</label>`;
+      }).join("");
+      return `<div class="tg-row"><span class="tg-g">${g}</span>${items}</div>`;
+    }).join("");
+    return `<div class="bench-toggles" role="group" aria-label="对照选择"><span class="tg-k">对照</span>${rows}</div>`;
   }
 
   function banners(d, view) {
@@ -108,7 +169,7 @@
         <h1>${esc(title)}${viewBit}</h1>
         <div class="title-en">${esc(en)}</div>
       </div>
-      <div class="asof">估值日 <b class="num">${esc(d.meta.as_of)}</b><div class="asof-sub">Asia/Shanghai · ${modeBadge(d.mode)} · A股市场 ${modeBadge(aBook?.mode)} · 美股市场 ${modeBadge(uBook?.mode)}</div></div>
+      <div class="asof">估值日 <b class="num">${esc(d.meta.as_of)}</b><div class="asof-sub">Asia/Shanghai · ${modeBadge(d.mode)} · A股组合 ${modeBadge(aBook?.mode)} · 美股组合 ${modeBadge(uBook?.mode)}</div></div>
     </header>`;
   }
 
@@ -322,7 +383,7 @@
     const spark = sparklineSVG((r.series || []).map(s => s.index), { w: 140, h: 32 });
     const bookBits = (d.books || []).map(b => {
       const vp = b.vs_capital_pct;
-      return `<span><i style="background:${b.market === "A股" ? UI.bookA : UI.bookUS}"></i>${esc(b.label)} 较本金 <b class="num ${cls(vp)}">${spct(vp, 2)}</b></span>`;
+      return `<span><i style="background:${b.market === "A股" ? UI.bookA : UI.bookUS}"></i>${esc(bookTitle(b))} 较本金 <b class="num ${cls(vp)}">${spct(vp, 2)}</b></span>`;
     }).join("");
     return `<div class="nav-strip">
       <div class="card kpi nav-hero">
@@ -344,8 +405,10 @@
     BLEND_A_US: "#2c5f4a",
     CSI300: "#a33b35",
     CHINEXT: "#6b5a8a",
+    STAR50: "#7a4e2a",
     SPX: "#2c4a6e",
     NDX: "#3d5a80",
+    IXIC: "#4a6e58",
     A_book: "#8a6a3a",
     US_book: "#2c4a6e",
   };
@@ -418,7 +481,7 @@
       <div class="grid g2">
         <div class="card"><h3>组合 vs 基准（净值指数） ${modeBadge(d.mode)}</h3>
           <div class="chart-box"><canvas id="cBench"></canvas></div>
-          <div class="mini">统一净值指数 vs ${esc(blendLab)} / 沪深300 / 创业板指 / 标普500 / 纳指100。</div>
+          <div class="mini">统一净值指数 vs ${esc(blendLab)} / 沪深300 / 创业板指 / 科创50 / 标普500 / 纳指100 / 纳指综指。</div>
         </div>
         <div class="card"><h3>超额指数差（组合 − 基准）</h3>
           <div class="chart-box"><canvas id="cExcess"></canvas></div>
@@ -441,8 +504,8 @@
         ${metricsCard((b.metrics || {}).portfolio, "统一组合", b.min_points_for_annualization)}
         ${b.blend ? metricsCard((b.metrics || {}).blend, b.blend.label_zh, b.min_points_for_annualization) : ""}
         <div class="grid g2" style="margin-top:10px">
-          ${metricsCard((b.metrics || {}).book_A, "A股市场", b.min_points_for_annualization)}
-          ${metricsCard((b.metrics || {}).book_US, "美股市场", b.min_points_for_annualization)}
+          ${metricsCard((b.metrics || {}).book_A, "A股组合", b.min_points_for_annualization)}
+          ${metricsCard((b.metrics || {}).book_US, "美股组合", b.min_points_for_annualization)}
         </div>
       </div>
     </section>`;
@@ -609,8 +672,10 @@
       US: fromComp("US_book") || findBook("US"),
       CSI300: fromComp("CSI300") || findB("CSI300"),
       CHINEXT: fromComp("CHINEXT") || findB("CHINEXT"),
+      STAR50: fromComp("STAR50") || findB("STAR50"),
       SPX: fromComp("SPX") || findB("SPX"),
       NDX: fromComp("NDX") || findB("NDX"),
+      IXIC: fromComp("IXIC") || findB("IXIC"),
     };
   }
 
@@ -652,35 +717,42 @@
         title: "统一",
         rows: [
           { name: "统一组合", vals: s.port, kind: "book" },
-          { name: "混合基准（本金加权）", vals: s.blend, kind: "bench" },
-          { name: "超额", kind: "excess", a: s.port, bench: s.blend },
+          { name: "混合基准（本金加权）", vals: s.blend, kind: "bench", benchId: "BLEND_A_US" },
+          { name: "超额", kind: "excess", a: s.port, bench: s.blend, benchId: "BLEND_A_US" },
         ],
       },
       {
-        title: "A股市场",
+        title: "A股组合",
         rows: [
-          { name: "A股市场", vals: s.A, kind: "book" },
-          { name: "沪深300", vals: s.CSI300, kind: "bench" },
-          { name: "超额 vs 沪深300", kind: "excess", a: s.A, bench: s.CSI300 },
-          { name: "创业板指（对照）", vals: s.CHINEXT, kind: "bench", optional: true },
-          { name: "超额 vs 创业板指", kind: "excess", a: s.A, bench: s.CHINEXT, optional: true },
+          { name: "A股组合", vals: s.A, kind: "book" },
+          { name: "沪深300", vals: s.CSI300, kind: "bench", benchId: "CSI300" },
+          { name: "超额 vs 沪深300", kind: "excess", a: s.A, bench: s.CSI300, benchId: "CSI300" },
+          { name: "创业板指（对照）", vals: s.CHINEXT, kind: "bench", optional: true, benchId: "CHINEXT" },
+          { name: "超额 vs 创业板指", kind: "excess", a: s.A, bench: s.CHINEXT, optional: true, benchId: "CHINEXT" },
+          { name: "科创50（对照）", vals: s.STAR50, kind: "bench", optional: true, benchId: "STAR50" },
+          { name: "超额 vs 科创50", kind: "excess", a: s.A, bench: s.STAR50, optional: true, benchId: "STAR50" },
         ],
       },
       {
-        title: "美股市场",
+        title: "美股组合",
         rows: [
-          { name: "美股市场", vals: s.US, kind: "book" },
-          { name: "标普500", vals: s.SPX, kind: "bench" },
-          { name: "超额 vs 标普500", kind: "excess", a: s.US, bench: s.SPX },
-          { name: "纳指100（对照）", vals: s.NDX, kind: "bench", optional: true },
-          { name: "超额 vs 纳指100", kind: "excess", a: s.US, bench: s.NDX, optional: true },
+          { name: "美股组合", vals: s.US, kind: "book" },
+          { name: "标普500", vals: s.SPX, kind: "bench", benchId: "SPX" },
+          { name: "超额 vs 标普500", kind: "excess", a: s.US, bench: s.SPX, benchId: "SPX" },
+          { name: "纳指100（对照）", vals: s.NDX, kind: "bench", optional: true, benchId: "NDX" },
+          { name: "超额 vs 纳指100", kind: "excess", a: s.US, bench: s.NDX, optional: true, benchId: "NDX" },
+          { name: "纳指综指（对照）", vals: s.IXIC, kind: "bench", optional: true, benchId: "IXIC" },
+          { name: "超额 vs 纳指综指", kind: "excess", a: s.US, bench: s.IXIC, optional: true, benchId: "IXIC" },
         ],
       },
     ];
     const head = `<tr><th class="l">区间收益（未年化）</th>${wins.map(w => `<th>${esc(w.label)}<div class="th-sub">${esc(w.sub)}</div></th>`).join("")}</tr>`;
+    const on = benchOn();
     const body = groups.map(g => {
+      const shown = g.rows.filter(r => !r.benchId || on[r.benchId]);
+      if (!shown.length) return "";
       const grp = `<tr class="grp"><td class="l" colspan="${wins.length + 1}">${esc(g.title)}</td></tr>`;
-      const rows = g.rows.map(r => {
+      const rows = shown.map(r => {
         const cells = wins.map(w => {
           const v = r.kind === "excess" ? (() => {
             const x = ret(r.a, w), y = ret(r.bench, w);
@@ -697,7 +769,7 @@
     const minAnn = b.min_points_for_annualization || 20;
     const statLine = (m, label) => {
       if (!m) return "";
-      const ddNow = label === "统一组合" ? (d.unified && d.unified.dd_pct) : currentDrawdown((label === "混合基准（本金加权）" ? s.blend : label === "A股市场" ? s.A : label === "美股市场" ? s.US : null));
+      const ddNow = label === "统一组合" ? (d.unified && d.unified.dd_pct) : currentDrawdown((label === "混合基准（本金加权）" ? s.blend : label === "A股组合" ? s.A : label === "美股组合" ? s.US : null));
       const maxdd = m.max_dd_pct;
       const bits = [
         `累计 ${fmtRet(m.total_return_pct)}`,
@@ -715,13 +787,13 @@
     const stats = `<div class="statblock">
       <div class="stat-h">成立以来 ${esc(s.dates[0] || "")}–${esc(asOf)} · ${nRet} 个日收益${canAnn ? " · 年化按 252 日，rf = 0" : " · 样本不足，不展示年化"}</div>
       ${statLine(mets.portfolio, "统一组合")}
-      ${statLine(mets.blend, "混合基准（本金加权）")}
-      ${statLine(mets.book_A, "A股市场")}
-      ${statLine(mets.book_US, "美股市场")}
+      ${on.BLEND_A_US ? statLine(mets.blend, "混合基准（本金加权）") : ""}
+      ${statLine(mets.book_A, "A股组合")}
+      ${statLine(mets.book_US, "美股组合")}
     </div>`;
 
     const blendNote = (b.blend && b.blend.note_zh) ? `<div class="mini">${esc(b.blend.note_zh)}</div>` : "";
-    const dayNote = `<div class="mini">「日」列：A股按 12/04 收盘（参考暂定），美股按 12/03 美东收盘。标普500、纳指100 的「日」为 0.00%，因其序列在 12/03 与 12/04 取值相同。美股市场「日」+0.22% 来自 12/03 美东收盘净值写在 12/04 估值日这一行。</div>`;
+    const dayNote = `<div class="mini">「日」列：A股按 12/04 收盘（参考暂定），美股按 12/03 美东收盘。标普500、纳指100、纳指综指 的「日」为 0.00%，因其序列在 12/03 与 12/04 取值相同。美股组合「日」+0.22% 来自 12/03 美东收盘净值写在 12/04 估值日这一行。</div>`;
     const lastFinite = a => {
       if (!a || !a.length) return null;
       for (let i = a.length - 1; i >= 0; i--) if (a[i] != null && isFinite(a[i])) return +a[i];
@@ -738,27 +810,49 @@
     const blendDd = seriesMaxDd(s.blend);
     const portEndDd = lastFinite(runningDrawdown(s.port));
     const blendEndDd = lastFinite(runningDrawdown(s.blend));
+    const showBlend = !!on.BLEND_A_US;
+    const aSel = benchSelectedLabels(on, ["CSI300", "CHINEXT", "STAR50"]);
+    const usSel = benchSelectedLabels(on, ["SPX", "NDX", "IXIC"]);
+    const uniSel = showBlend ? "混合基准（本金加权）" : "未选对照";
+    const blendEndsCum = showBlend && blendEnd != null ? `<div class="chart-end" style="color:${UI.bookUS}">混合基准 ${blendEnd.toFixed(2)}</div>` : "";
+    const blendEndsDd = showBlend && blendEndDd != null ? `<div class="chart-end" style="color:${UI.bookUS}">混合基准 ${spct(blendEndDd, 2)}</div>` : "";
+    const uniCap = showBlend
+      ? `指数起点 = 100（${esc(s.dates[0] || "")}）。回撤为各序列相对自身高点。统一组合期末 ${portEnd == null ? "—" : portEnd.toFixed(2)}，最大回撤 ${spct(portDd, 2)}；混合基准期末 ${blendEnd == null ? "—" : blendEnd.toFixed(2)}，最大回撤 ${spct(blendDd, 2)}。图例可点选对照，与上表同一选择。`
+      : `指数起点 = 100（${esc(s.dates[0] || "")}）。回撤为各序列相对自身高点。统一组合期末 ${portEnd == null ? "—" : portEnd.toFixed(2)}，最大回撤 ${spct(portDd, 2)}。图例可点选对照，与上表同一选择。`;
+    const aCap = `起点 = 100。对照：${aSel || "未选"}。图例可点选，与上表同一选择。均不入混合基准。`;
+    const usCap = `起点 = 100。对照：${usSel || "未选"}。图例可点选，与上表同一选择。均不入混合基准。`;
     return `<div class="fact-perf">
-      <div class="sec-h tight"><span class="idx"></span><h2>业绩对比</h2><span class="hint">区间收益未年化 · 超额 = 组合 − 基准 · 创业板指 / 纳指100 为对照</span></div>
+      <div class="sec-h tight"><span class="idx"></span><h2>业绩对比</h2><span class="hint">对照可勾选 · 图例可点选 · 超额 = 组合 − 基准 · 未年化</span></div>
+      ${benchToggleHTML()}
       <div class="tbl-wrap"><table class="perf"><thead>${head}</thead><tbody>${body}</tbody></table></div>
       ${dayNote}
       ${blendNote}
       ${stats}
       <div class="fact-figure">
-        <h3>净值指数与回撤</h3>
+        <h3>净值指数与回撤 <span class="sel">${esc(uniSel)}</span></h3>
         <div class="chart-box" style="height:240px"><canvas id="cFactCum"></canvas>
           <div class="chart-ends">
             ${portEnd != null ? `<div class="chart-end" style="color:${UI.accent}">统一组合 ${portEnd.toFixed(2)}</div>` : ""}
-            ${blendEnd != null ? `<div class="chart-end" style="color:${UI.bookUS}">混合基准 ${blendEnd.toFixed(2)}</div>` : ""}
+            ${blendEndsCum}
           </div>
         </div>
         <div class="chart-box dd" style="height:140px"><canvas id="cFactDd"></canvas>
           <div class="chart-ends">
             ${portEndDd != null ? `<div class="chart-end" style="color:${UI.neg}">统一组合 ${spct(portEndDd, 2)}</div>` : ""}
-            ${blendEndDd != null ? `<div class="chart-end" style="color:${UI.bookUS}">混合基准 ${spct(blendEndDd, 2)}</div>` : ""}
+            ${blendEndsDd}
           </div>
         </div>
-        <div class="mini">指数起点 = 100（${esc(s.dates[0] || "")}）。回撤为各序列相对自身高点。统一组合期末 ${portEnd == null ? "—" : portEnd.toFixed(2)}，最大回撤 ${spct(portDd, 2)}；混合基准期末 ${blendEnd == null ? "—" : blendEnd.toFixed(2)}，最大回撤 ${spct(blendDd, 2)}。</div>
+        <div class="mini">${uniCap}</div>
+      </div>
+      <div class="fact-figure market">
+        <h3>A股组合与基准 <span class="sel">${esc(aSel || "未选对照")}</span></h3>
+        <div class="chart-box" style="height:220px"><canvas id="cFactA"></canvas></div>
+        <div class="mini">${esc(aCap)}</div>
+      </div>
+      <div class="fact-figure market">
+        <h3>美股组合与基准 <span class="sel">${esc(usSel || "未选对照")}</span></h3>
+        <div class="chart-box" style="height:220px"><canvas id="cFactUS"></canvas></div>
+        <div class="mini">${esc(usCap)}</div>
       </div>
     </div>`;
   }
@@ -835,33 +929,76 @@
     };
   }
 
+  function wireBenchLegend(o, d) {
+    o.plugins = o.plugins || {};
+    o.plugins.legend = Object.assign({}, o.plugins.legend, {
+      onClick(evt, item, legend) {
+        const ds = legend.chart.data.datasets[item.datasetIndex];
+        if (!ds || !ds.benchId) return;
+        setBenchOn(ds.benchId, !benchOn()[ds.benchId]);
+        refreshFactsheet(d);
+      },
+      onHover(evt, item) {
+        const canvas = evt && evt.native && evt.native.target;
+        if (canvas && canvas.style) canvas.style.cursor = item ? "pointer" : "default";
+      },
+      onLeave(evt) {
+        const canvas = evt && evt.native && evt.native.target;
+        if (canvas && canvas.style) canvas.style.cursor = "default";
+      },
+    });
+    o.plugins.legend.labels = Object.assign({}, o.plugins.legend.labels, {
+      boxWidth: 10,
+      font: { size: 10 },
+    });
+    return o;
+  }
+
   function mountFactsheetCharts(d) {
     const b = d.benchmarks;
     if (!b || !b.available) return;
     const s = benchSeriesMap(b);
+    const on = benchOn();
+    const seriesLine = (opts) => {
+      const data = opts.data;
+      if (!data || !data.some(v => v != null)) return null;
+      return {
+        label: opts.label,
+        data,
+        borderColor: opts.color,
+        backgroundColor: opts.fill ? opts.fillColor : "transparent",
+        pointRadius: 0,
+        borderWidth: opts.optional ? 1.3 : (opts.borderWidth || 2),
+        borderDash: opts.dash || (opts.optional ? [4, 3] : []),
+        tension: .15,
+        fill: !!opts.fill,
+        benchId: opts.benchId || null,
+        hidden: opts.benchId ? !on[opts.benchId] : false,
+      };
+    };
     const cum = document.getElementById("cFactCum");
     const dd = document.getElementById("cFactDd");
     if (cum && window.Chart) {
       const ds = [
-        { label: "统一组合", data: s.port, borderColor: UI.accent, backgroundColor: "transparent", pointRadius: 0, borderWidth: 2, tension: .15, fill: false },
-      ];
-      if (s.blend) ds.push({ label: "混合基准（本金加权）", data: s.blend, borderColor: UI.bookUS, backgroundColor: "transparent", pointRadius: 0, borderWidth: 1.5, borderDash: [5, 3], tension: .15, fill: false });
+        seriesLine({ label: "统一组合", data: s.port, color: UI.accent }),
+        seriesLine({ label: "混合基准（本金加权）", data: s.blend, color: UI.bookUS, optional: true, dash: [5, 3], borderWidth: 1.5, benchId: "BLEND_A_US" }),
+      ].filter(Boolean);
       new Chart(cum, {
         type: "line",
         data: { labels: s.dates, datasets: ds },
         options: (() => {
           const o = thinTimeAxis(chartOpts({}, c => `${c.dataset.label}: ${(+c.raw).toFixed(2)}`), s.dates);
           o.scales.y.beginAtZero = false;
-          return o;
+          return wireBenchLegend(o, d);
         })(),
         plugins: [endLabelPlugin("idx")],
       });
     }
     if (dd && window.Chart) {
       const ds = [
-        { label: "统一组合回撤", data: runningDrawdown(s.port), borderColor: UI.neg, backgroundColor: UI.fillNeg, pointRadius: 0, borderWidth: 1.5, tension: .15, fill: true },
-      ];
-      if (s.blend) ds.push({ label: "混合基准回撤", data: runningDrawdown(s.blend), borderColor: UI.bookUS, backgroundColor: "transparent", pointRadius: 0, borderWidth: 1.2, borderDash: [5, 3], tension: .15, fill: false });
+        seriesLine({ label: "统一组合回撤", data: runningDrawdown(s.port), color: UI.neg, fill: true, fillColor: UI.fillNeg, borderWidth: 1.5 }),
+        seriesLine({ label: "混合基准回撤", data: runningDrawdown(s.blend), color: UI.bookUS, optional: true, dash: [5, 3], borderWidth: 1.2, benchId: "BLEND_A_US" }),
+      ].filter(Boolean);
       new Chart(dd, {
         type: "line",
         data: { labels: s.dates, datasets: ds },
@@ -869,13 +1006,66 @@
           const o = thinTimeAxis(chartOpts({ y: { max: 0, ticks: { callback: v => v + "%" } } }, c => `${c.dataset.label}: ${(+c.raw).toFixed(2)}%`), s.dates, 72);
           o.scales.y.beginAtZero = false;
           o.scales.y.max = 0;
-          o.plugins.legend.labels.boxWidth = 12;
-          return o;
+          return wireBenchLegend(o, d);
         })(),
         plugins: [endLabelPlugin("dd")],
       });
     }
+    const mountMarket = (id, kind, datasets) => {
+      const el = document.getElementById(id);
+      if (!el || !window.Chart || !datasets.length) return;
+      new Chart(el, {
+        type: "line",
+        data: { labels: s.dates, datasets },
+        options: (() => {
+          const o = thinTimeAxis(chartOpts({}, c => `${c.dataset.label}: ${(+c.raw).toFixed(2)}`), s.dates, 64);
+          o.scales.y.beginAtZero = false;
+          return wireBenchLegend(o, d);
+        })(),
+        plugins: [endLabelPlugin(kind)],
+      });
+    };
+    mountMarket("cFactA", "idxA", [
+      seriesLine({ label: "A股组合", data: s.A, color: UI.accent }),
+      seriesLine({ label: "沪深300", data: s.CSI300, color: BENCH_COLORS.CSI300, benchId: "CSI300" }),
+      seriesLine({ label: "创业板指", data: s.CHINEXT, color: BENCH_COLORS.CHINEXT, optional: true, benchId: "CHINEXT" }),
+      seriesLine({ label: "科创50", data: s.STAR50, color: BENCH_COLORS.STAR50, optional: true, benchId: "STAR50" }),
+    ].filter(Boolean));
+    mountMarket("cFactUS", "idxUS", [
+      seriesLine({ label: "美股组合", data: s.US, color: UI.bookUS }),
+      seriesLine({ label: "标普500", data: s.SPX, color: BENCH_COLORS.SPX, benchId: "SPX" }),
+      seriesLine({ label: "纳指100", data: s.NDX, color: BENCH_COLORS.NDX, optional: true, benchId: "NDX" }),
+      seriesLine({ label: "纳指综指", data: s.IXIC, color: BENCH_COLORS.IXIC, optional: true, benchId: "IXIC" }),
+    ].filter(Boolean));
   }
 
-  window.AMX = { $, esc, pct, spct, modeBadge, stBadge, banners, header, secH, bucketsHTML, bucketChart, allocChart, limitsHTML, ladderHTML, creditGateHTML, returnsKPIs, returnsChart, cumRetChart, perfBanner, weightsTablePct, sparklineSVG, fmtIndex, navStripShare, benchSectionHTML, mountBenchCharts, metricsCard, relativeTable, BENCH_COLORS, BUCKET_COLORS, themeShort, isPlaceholder, firstSentence, shortFxLine, shortNoteBadge, factsheetPerfHTML, mountFactsheetCharts, isThemeLimit };
+  function destroyFactCharts() {
+    ["cFactCum", "cFactDd", "cFactA", "cFactUS"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el || !window.Chart) return;
+      const ch = Chart.getChart(el);
+      if (ch) ch.destroy();
+    });
+  }
+  function refreshFactsheet(d) {
+    const y = window.scrollY;
+    initFactsheet(d);
+    window.scrollTo(0, y);
+  }
+
+  function initFactsheet(d) {
+    const host = document.getElementById("amx-factsheet");
+    if (!host) return;
+    destroyFactCharts();
+    host.innerHTML = factsheetPerfHTML(d);
+    mountFactsheetCharts(d);
+    host.querySelectorAll("input[data-bench]").forEach(inp => {
+      inp.addEventListener("change", () => {
+        setBenchOn(inp.getAttribute("data-bench"), inp.checked);
+        refreshFactsheet(d);
+      });
+    });
+  }
+
+  window.AMX = { $, esc, pct, spct, modeBadge, stBadge, banners, header, secH, bucketsHTML, bucketChart, allocChart, limitsHTML, ladderHTML, creditGateHTML, returnsKPIs, returnsChart, cumRetChart, perfBanner, weightsTablePct, sparklineSVG, fmtIndex, navStripShare, benchSectionHTML, mountBenchCharts, metricsCard, relativeTable, BENCH_COLORS, BUCKET_COLORS, themeShort, isPlaceholder, firstSentence, shortFxLine, shortNoteBadge, factsheetPerfHTML, mountFactsheetCharts, initFactsheet, bookTitle, isThemeLimit };
 })();

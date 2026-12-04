@@ -25,19 +25,19 @@
           const sub = b.subtitle ? ` · ${esc(b.subtitle)}` : "";
           const aTag = b.market === "A股" ? ` <span class="pending-tag quiet">参考暂定</span>` : "";
           return `<div>
-            <div class="book-name">${esc(b.label)} ${modeBadge(b.mode)}${aTag}</div>
+            <div class="book-name">${esc(A.bookTitle(b))} ${modeBadge(b.mode)}${aTag}</div>
             <div class="book-meta">较本金 <span class="${cls}">${A.spct(vp, 2)}</span>${sub}</div>
           </div>`;
         }).join("")}
       </div>
       <div class="alloc-strip">
         <div><span class="alloc-lab">统一穿透</span> 权益 ${pct(u.equity_pct, 1)} / 现金 ${pct(u.cash_pct, 1)}<span class="alloc-hint">权益硬顶 88% · 现金底每户 ≥2%</span></div>
-        ${d.books.map(b => `<div><span class="alloc-lab">${esc(b.label)}</span> 权益 ${pct(b.equity_pct, 1)} / 现金 ${pct(b.cash_pct, 1)}${b.cash_equivalents_pct > 0 ? `（现金等价 ${pct(b.cash_equivalents_pct, 1)}）` : ""} · 占统一 ${pct(b.share_of_unified_pct, 1)}</div>`).join("")}
+        ${d.books.map(b => `<div><span class="alloc-lab">${esc(A.bookTitle(b))}</span> 权益 ${pct(b.equity_pct, 1)} / 现金 ${pct(b.cash_pct, 1)}${b.cash_equivalents_pct > 0 ? `（现金等价 ${pct(b.cash_equivalents_pct, 1)}）` : ""} · 占统一 ${pct(b.share_of_unified_pct, 1)}</div>`).join("")}
       </div>
       ${fxConstraint ? `<div class="note">${esc(fxConstraint)}</div>` : ""}
       ${qualifier}
     </div>
-    ${A.factsheetPerfHTML(d)}
+    <div id="amx-factsheet"></div>
   </section>`;
 
   const holdPct = b => {
@@ -58,7 +58,7 @@
       const sub = b.subtitle ? ` · ${esc(b.subtitle)}` : "";
       const vp = b.vs_capital_pct;
       const cls = vp > 0 ? "pos" : vp < 0 ? "neg" : "";
-      return `<div class="card market-card"><h3><span class="market-pill">${esc(b.label)}</span> ${modeBadge(b.mode)} <span class="sub">占统一 ${pct(b.share_of_unified_pct)}${sub} · 现金底 ≥${b.cash_floor_pct}%</span></h3>
+      return `<div class="card market-card"><h3><span class="market-pill">${esc(A.bookTitle(b))}</span> ${modeBadge(b.mode)} <span class="sub">占统一 ${pct(b.share_of_unified_pct)}${sub} · 现金底 ≥${b.cash_floor_pct}%</span></h3>
         <div class="mini">较本金 <b class="num ${cls}">${A.spct(vp, 2)}</b> · 当前权益 ${pct(b.equity_pct, 1)} / 现金 ${pct(b.cash_pct, 1)}${b.cash_equivalents_pct > 0 ? `（其中现金等价 ${pct(b.cash_equivalents_pct, 1)}）` : ""}</div>
         ${holdPct(b)}
       </div>`;
@@ -80,5 +80,5 @@
 
   const dShare = Object.assign({}, d, { meta: Object.assign({}, d.meta, { status_note: "" }) });
   document.getElementById("app").innerHTML = A.banners(d, "share") + `<div class="wrap">${A.header(dShare, "分享版")}${hero}${books}${limits}${risk}${foot}</div>`;
-  A.mountFactsheetCharts(d);
+  A.initFactsheet(d);
 })();

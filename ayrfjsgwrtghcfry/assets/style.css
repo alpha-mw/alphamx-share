@@ -262,3 +262,16 @@ table.perf tr:not(.optional) + tr.optional td{border-top:1px dashed var(--line)}
 .chart-ends{position:absolute;right:0;top:10px;text-align:right;font-size:11px;line-height:1.45;pointer-events:none;z-index:2}
 .chart-box.dd .chart-ends{top:auto;bottom:22px}
 .chart-end{font-variant-numeric:tabular-nums;font-weight:600}
+
+.fact-figure.market{margin-top:20px}
+.fact-figure.market .chart-box{overflow:visible}
+
+.bench-toggles{margin:4px 0 16px;padding:8px 0 2px;font-size:12.5px;line-height:1.5}
+.bench-toggles .tg-k{display:block;font-size:11px;letter-spacing:.08em;color:var(--dim);font-weight:650;margin:0 0 6px}
+.bench-toggles .tg-row{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin:0 0 3px}
+.bench-toggles .tg-g{color:var(--dim);min-width:2.4em;font-size:11px;letter-spacing:.04em}
+.bench-toggles label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:500;color:var(--mute)}
+.bench-toggles label.on{color:var(--ink)}
+.bench-toggles input{margin:0;accent-color:var(--accent)}
+
+.fact-figure h3 .sel{font-weight:500;color:var(--mute);font-size:12.5px;margin-left:.6em}
