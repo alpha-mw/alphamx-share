@@ -1,4 +1,4 @@
-/* AlphaMx dashboard v2 renderer — reads window.ALPHAMX_DASH from data/share.js */
+/* AlphaMx dashboard v3 renderer — reads window.ALPHAMX_DASH from data/share.js. Public page: NAV index + percentages only, no absolute values. */
 (function () {
   const d = window.ALPHAMX_DASH;
   const app = document.getElementById("app");
@@ -9,26 +9,100 @@
   const pct = (n, dec) => n == null ? "—" : fmt(n, dec == null ? 2 : dec) + "%";
   const spct = n => n == null ? "—" : (n > 0 ? "+" : "") + fmt(n, 2) + "%";
   const cls = n => n == null || n === 0 ? "" : (n > 0 ? "pos" : "neg");
-  const money = (n, sym) => n == null ? "—" : sym + fmt(n, 2);
 
   const u = d.unified, nav = d.nav;
+  const benches = d.benchmarks || [];
+  const BENCH_COLORS = { csi300: "#2563eb", csi500: "#7c3aed", chinext: "#db2777", spx: "#0e7490", ndx: "#b45309" };
+  const selected = {};
+  benches.forEach(b => { selected[b.id] = !!b.default_on; });
 
-  /* NAV mini chart (inline SVG) */
-  function navChart(series) {
-    if (!series || series.length < 2) return "";
-    const w = 720, h = 160, pad = 8;
-    const vals = series.map(p => p.index);
+  /* NAV chart with optional benchmark overlays (all indexed, base = 100) */
+  function drawChart() {
+    const box = document.getElementById("chartBox");
+    if (!box) return;
+    const active = benches.filter(b => selected[b.id]);
+    const allSeries = [{ id: "__nav", series: nav.series }].concat(active.map(b => ({ id: b.id, series: b.series })));
+    const dateSet = {};
+    allSeries.forEach(s => s.series.forEach(p => { dateSet[p.date] = true; }));
+    const dates = Object.keys(dateSet).sort();
+    if (dates.length < 2) { box.innerHTML = ""; return; }
+    const w = 720, h = 180, pad = 8;
+    let vals = [];
+    allSeries.forEach(s => s.series.forEach(p => vals.push(p.index)));
     let min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
     if (max - min < 1) { max += 0.5; min -= 0.5; }
-    const X = i => pad + (w - 2 * pad) * i / (series.length - 1);
+    const xi = dt => dates.indexOf(dt);
+    const X = i => pad + (w - 2 * pad) * i / (dates.length - 1);
     const Y = v => h - pad - (h - 2 * pad) * (v - min) / (max - min);
-    const pts = series.map((p, i) => X(i).toFixed(1) + "," + Y(p.index).toFixed(1)).join(" ");
-    const last = series[series.length - 1];
-    return '<svg class="navchart" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-label="净值走势">'
-      + '<line x1="' + pad + '" y1="' + Y(100).toFixed(1) + '" x2="' + (w - pad) + '" y2="' + Y(100).toFixed(1) + '" class="base"/>'
-      + '<polyline points="' + pts + '" class="line"/>'
-      + '<circle cx="' + X(series.length - 1) + '" cy="' + Y(last.index).toFixed(1) + '" r="3.5" class="dot"/></svg>'
-      + '<div class="navchart-cap"><span>' + esc(series[0].date) + " · 100.00</span><span>" + esc(last.date) + " · " + fmt(last.index) + "</span></div>";
+    let svg = '<svg class="navchart" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-label="净值与基准走势">'
+      + '<line x1="' + pad + '" y1="' + Y(100).toFixed(1) + '" x2="' + (w - pad) + '" y2="' + Y(100).toFixed(1) + '" class="base"/>';
+    active.forEach(b => {
+      const pts = b.series.map(p => X(xi(p.date)).toFixed(1) + "," + Y(p.index).toFixed(1)).join(" ");
+      svg += '<polyline points="' + pts + '" fill="none" stroke="' + (BENCH_COLORS[b.id] || "#888") + '" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.85"/>';
+    });
+    const npts = nav.series.map(p => X(xi(p.date)).toFixed(1) + "," + Y(p.index).toFixed(1)).join(" ");
+    const last = nav.series[nav.series.length - 1];
+    svg += '<polyline points="' + npts + '" class="line"/>'
+      + '<circle cx="' + X(xi(last.date)) + '" cy="' + Y(last.index).toFixed(1) + '" r="3.5" class="dot"/></svg>';
+    let legend = '<span><i style="display:inline-block;width:14px;border-top:3px solid #8a6d2f;vertical-align:middle;margin-right:4px"></i>本组合 ' + fmt(last.index) + "</span>";
+    active.forEach(b => {
+      const bl = b.series[b.series.length - 1];
+      legend += ' <span style="margin-left:12px"><i style="display:inline-block;width:14px;border-top:2px dashed ' + (BENCH_COLORS[b.id] || "#888") + ';vertical-align:middle;margin-right:4px"></i>' + esc(b.name) + " " + fmt(bl.index) + "</span>";
+    });
+    box.innerHTML = svg
+      + '<div class="navchart-cap"><span>' + esc(dates[0]) + " · 100.00 起算</span><span>" + legend + "</span></div>";
+  }
+
+  function benchControls() {
+    if (!benches.length) return "";
+    const cb = (b, groupLabel) => '<label style="margin-right:14px;white-space:nowrap"><input type="checkbox" class="bench-cb" data-bid="' + esc(b.id) + '"' + (b.default_on ? " checked" : "") + "> " + esc(b.name) + "</label>";
+    const ga = benches.filter(b => b.group === "a"), gu = benches.filter(b => b.group === "us");
+    return '<div class="bench-ctl" style="margin:10px 0 2px;font-size:13px;color:#55534b">'
+      + '<span style="margin-right:6px">基准叠加（' + esc(nav.base_date) + " = 100）：</span>"
+      + (ga.length ? '<span style="margin-right:4px">A股</span>' + ga.map(b => cb(b)).join("") : "")
+      + (gu.length ? '<span style="margin:0 4px 0 8px">美股</span>' + gu.map(b => cb(b)).join("") : "")
+      + "</div>";
+  }
+
+  /* Quant metrics from NAV daily returns. Honest-sample rule: need >= 20 daily returns (21 NAV points) before any number is shown. */
+  const RF_ANNUAL = 0.015, TRADING_DAYS = 252, MIN_RETURNS = 20;
+  function computeMetrics() {
+    const s = nav.series;
+    const rets = [];
+    for (let i = 1; i < s.length; i++) rets.push(s[i].index / s[i - 1].index - 1);
+    if (rets.length < MIN_RETURNS) return null;
+    const mean = rets.reduce((a, b) => a + b, 0) / rets.length;
+    const sd = Math.sqrt(rets.reduce((a, b) => a + (b - mean) * (b - mean), 0) / (rets.length - 1));
+    const vol = sd * Math.sqrt(TRADING_DAYS) * 100;
+    const sharpe = sd > 0 ? (mean - RF_ANNUAL / TRADING_DAYS) / sd * Math.sqrt(TRADING_DAYS) : null;
+    let peak = s[0].index, maxdd = 0;
+    s.forEach(p => { if (p.index > peak) peak = p.index; const dd = (p.index / peak - 1) * 100; if (dd < maxdd) maxdd = dd; });
+    return { sharpe: sharpe, vol: vol, maxdd: maxdd, n: rets.length };
+  }
+
+  function drawMetrics() {
+    const box = document.getElementById("metricsBox");
+    if (!box) return;
+    const m = computeMetrics();
+    const nRet = nav.series.length - 1;
+    if (!m) {
+      box.innerHTML = '<p class="margin-note" style="margin:6px 0">数据积累中：净值序列自 ' + esc(nav.base_date) + " 起算，目前已积累 " + nRet + " 个交易日；满 20 个交易日后开始展示夏普比率、年化波动率、最大回撤与相对基准超额收益。样本不足时不硬算，避免误导。</p>";
+      return;
+    }
+    const navLast = nav.series[nav.series.length - 1].index;
+    let excess = "";
+    benches.filter(b => selected[b.id]).forEach(b => {
+      const bl = b.series[b.series.length - 1];
+      const ex = navLast - bl.index;
+      excess += '<div class="item"><span class="lab">超额 vs ' + esc(b.name) + '</span><span class="val ' + cls(ex) + '">' + (ex > 0 ? "+" : "") + fmt(ex) + " 点</span></div>";
+    });
+    box.innerHTML = '<div class="kpis">'
+      + '<div class="item"><span class="lab">夏普比率</span><span class="val">' + (m.sharpe == null ? "—" : fmt(m.sharpe)) + "</span></div>"
+      + '<div class="item"><span class="lab">年化波动率</span><span class="val">' + pct(m.vol) + "</span></div>"
+      + '<div class="item"><span class="lab">最大回撤</span><span class="val neg">' + fmt(m.maxdd) + "%</span></div>"
+      + excess
+      + "</div>"
+      + '<p class="margin-note" style="margin:6px 0">基于 ' + m.n + ' 个日收益率计算；无风险利率年化 1.50%，年化按 252 个交易日。样本仍短，数值仅供参考。</p>';
   }
 
   function holdingsTable(book) {
@@ -37,18 +111,14 @@
       return "<tr>"
         + '<td class="h-name"><span class="h-code">' + esc(h.code) + '</span> ' + esc(h.name)
         + (h.accounts ? '<div class="h-acct">' + esc(h.accounts) + "账户</div>" : "") + note + "</td>"
-        + '<td class="num">' + fmt(h.shares, 0) + "</td>"
-        + '<td class="num">' + (h.cost == null ? "—" : esc(h.price_ccy || "") + fmt(h.cost)) + "</td>"
-        + '<td class="num">' + esc(h.price_ccy || "") + fmt(h.price) + "</td>"
-        + '<td class="num">' + money(h.mv, book.ccy_symbol) + "</td>"
         + '<td class="num">' + pct(h.weight_book_pct) + '<div class="h-sub">统一 ' + pct(h.weight_unified_pct) + "</div></td>"
         + '<td class="num ' + cls(h.pnl_pct) + '">' + (h.pnl_pct == null ? "—" : spct(h.pnl_pct)) + "</td>"
         + "</tr>";
     }).join("");
     return '<div class="tbl-wrap"><table class="tbl"><thead><tr>'
-      + "<th>代码 / 名称</th><th>股数</th><th>成本</th><th>现价</th><th>市值</th><th>权重</th><th>浮盈亏</th>"
+      + "<th>代码 / 名称</th><th>权重</th><th>浮盈亏</th>"
       + "</tr></thead><tbody>" + rows + "</tbody></table></div>"
-      + '<p class="tbl-note">现价为 ' + esc(book.price_date) + " 收盘价 · " + esc(book.cash_note || "") + "</p>";
+      + '<p class="tbl-note">数据截至 ' + esc(book.price_date) + " 收盘 · " + esc(book.cash_note || "") + "</p>";
   }
 
   function marginBlock(m) {
@@ -76,7 +146,6 @@
   const bookSections = d.books.map(b =>
     '<section class="sec"><h2>' + esc(b.name) + ' <span class="sec-sub">' + esc(b.broker) + "</span></h2>"
     + '<div class="kpis">'
-    + '<div class="item"><span class="lab">总资产</span><span class="val">' + money(b.total, b.ccy_symbol) + "</span></div>"
     + '<div class="item"><span class="lab">当日涨跌</span><span class="val ' + cls(b.day_change_pct) + '">' + spct(b.day_change_pct) + "</span></div>"
     + '<div class="item"><span class="lab">权益 / 现金</span><span class="val">' + pct(b.equity_pct, 1) + " / " + pct(b.cash_pct, 1) + "</span></div>"
     + "</div>"
@@ -96,10 +165,11 @@
     + '<div class="kpis">'
     + '<div class="item"><span class="lab">当日涨跌</span><span class="val ' + cls(nav.day_change_pct) + '">' + spct(nav.day_change_pct) + "</span></div>"
     + '<div class="item"><span class="lab">起算以来</span><span class="val ' + cls(nav.since_inception_pct) + '">' + spct(nav.since_inception_pct) + "</span></div>"
-    + '<div class="item"><span class="lab">组合总资产</span><span class="val">¥' + fmt(u.total_cny, 0) + "</span></div>"
     + '<div class="item"><span class="lab">权益 / 现金</span><span class="val">' + pct(u.equity_pct, 1) + " / " + pct(u.cash_pct, 1) + "</span></div>"
     + '<div class="item"><span class="lab">A股 / 美股</span><span class="val">' + pct(u.a_share_pct, 1) + " / " + pct(u.us_share_pct, 1) + "</span></div>"
-    + "</div>" + navChart(nav.series) + "</div></section>"
+    + "</div>" + benchControls() + '<div id="chartBox"></div></div></section>'
+
+    + '<section class="sec"><h2>量化指标 <span class="sec-sub">基于净值日收益率</span></h2><div id="metricsBox"></div></section>'
 
     + '<section class="sec"><h2>主题分布 <span class="sec-sub">按统一口径权重</span></h2>' + themeRows + "</section>"
 
@@ -107,4 +177,14 @@
 
     + '<footer class="ft"><div class="ft-title">口径与来源</div><p>' + esc(d.methodology) + "</p>"
     + '<p class="ft-disc">' + esc(d.meta.disclaimer) + " · 本页为组合层展示，不含账户信息。</p></footer>";
+
+  drawChart();
+  drawMetrics();
+  Array.prototype.forEach.call(document.querySelectorAll(".bench-cb"), function (c) {
+    c.addEventListener("change", function () {
+      selected[c.getAttribute("data-bid")] = c.checked;
+      drawChart();
+      drawMetrics();
+    });
+  });
 })();
