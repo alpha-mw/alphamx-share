@@ -1,84 +1,110 @@
-/* SHARE view — percentages only. Data: data/share.js (window.ALPHAMX_SHARE). No amounts / prices / fills / ledger. */
+/* AlphaMx dashboard v2 renderer — reads window.ALPHAMX_DASH from data/share.js */
 (function () {
-  const d = window.ALPHAMX_SHARE, A = window.AMX;
-  if (!d) { document.body.innerHTML = '<p style="padding:20px">缺少 data/share.js</p>'; return; }
-  const { esc, pct, modeBadge } = A, u = d.unified;
-  const fxConstraint = d.fx_constraint ? (A.firstSentence || (() => ""))(d.fx_constraint) : "";
-  const qualifier = (d.performance && d.performance.label) ? `<div class="qualifier">${esc(d.performance.label)}</div>` : "";
+  const d = window.ALPHAMX_DASH;
+  const app = document.getElementById("app");
+  if (!d) { app.innerHTML = '<p style="padding:20px">缺少 data/share.js</p>'; return; }
 
-  const hero = `<section class="sec-nav">${A.secH("01", "净值与业绩", d.mode, "", "nav")}
-    <div class="fact-hero">
-      <div class="eyebrow">净值指数（起点=100） ${modeBadge(d.mode)}</div>
-      <div class="nav-amount">${A.fmtIndex(u.nav_index ?? (d.returns && d.returns.nav_index))} <span class="pending-tag">参考待核</span></div>
-      <div class="fact-kpis">
-        <div class="item"><span class="lab">日涨跌</span><span class="val ${u.day_change_pct > 0 ? "pos" : u.day_change_pct < 0 ? "neg" : ""}">${u.day_change_pct == null ? "—" : A.spct(u.day_change_pct, 2)}</span></div>
-        <div class="item"><span class="lab">成立以来</span><span class="val ${d.returns.since_inception_pct > 0 ? "pos" : d.returns.since_inception_pct < 0 ? "neg" : ""}">${A.spct(d.returns.since_inception_pct, 2)}</span><div class="mini" style="margin:2px 0 0">按净值指数起点 · ${esc(d.returns.inception)}</div></div>
-        <div class="item"><span class="lab">当前回撤</span><span class="val ${u.dd_pct > 0 ? "pos" : u.dd_pct < 0 ? "neg" : ""}">${pct(u.dd_pct, 2)}</span></div>
-        <div class="item"><span class="lab">成立以来最大回撤</span><span class="val ${d.returns.max_dd_pct > 0 ? "pos" : d.returns.max_dd_pct < 0 ? "neg" : ""}">${pct(d.returns.max_dd_pct, 2)}</span></div>
-        <div class="item"><span class="lab">较本金</span><span class="val ${u.vs_capital_pct > 0 ? "pos" : u.vs_capital_pct < 0 ? "neg" : ""}">${A.spct(u.vs_capital_pct, 2)}</span><div class="mini" style="margin:2px 0 0">按投入本金</div></div>
-      </div>
-      <div class="denom-note">成立以来按净值指数起点，较本金按投入本金，分母不同。</div>
-      <div class="fact-books">
-        ${d.books.map(b => {
-          const vp = b.vs_capital_pct;
-          const cls = vp > 0 ? "pos" : vp < 0 ? "neg" : "";
-          const sub = b.subtitle ? ` · ${esc(b.subtitle)}` : "";
-          const aTag = b.market === "A股" ? ` <span class="pending-tag quiet">参考暂定</span>` : "";
-          return `<div>
-            <div class="book-name">${esc(A.bookTitle(b))} ${modeBadge(b.mode)}${aTag}</div>
-            <div class="book-meta">较本金 <span class="${cls}">${A.spct(vp, 2)}</span>${sub}</div>
-          </div>`;
-        }).join("")}
-      </div>
-      <div class="alloc-strip">
-        <div><span class="alloc-lab">统一穿透</span> 权益 ${pct(u.equity_pct, 1)} / 现金 ${pct(u.cash_pct, 1)}<span class="alloc-hint">权益硬顶 88% · 现金底每户 ≥2%</span></div>
-        ${d.books.map(b => `<div><span class="alloc-lab">${esc(A.bookTitle(b))}</span> 权益 ${pct(b.equity_pct, 1)} / 现金 ${pct(b.cash_pct, 1)}${b.cash_equivalents_pct > 0 ? `（现金等价 ${pct(b.cash_equivalents_pct, 1)}）` : ""} · 占统一 ${pct(b.share_of_unified_pct, 1)}</div>`).join("")}
-      </div>
-      ${fxConstraint ? `<div class="note">${esc(fxConstraint)}</div>` : ""}
-      ${qualifier}
-    </div>
-    <div id="amx-factsheet"></div>
-  </section>`;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (n, dec) => n == null ? "—" : Number(n).toLocaleString("zh-CN", { minimumFractionDigits: dec == null ? 2 : dec, maximumFractionDigits: dec == null ? 2 : dec });
+  const pct = (n, dec) => n == null ? "—" : fmt(n, dec == null ? 2 : dec) + "%";
+  const spct = n => n == null ? "—" : (n > 0 ? "+" : "") + fmt(n, 2) + "%";
+  const cls = n => n == null || n === 0 ? "" : (n > 0 ? "pos" : "neg");
+  const money = (n, sym) => n == null ? "—" : sym + fmt(n, 2);
 
-  const holdPct = b => {
-    const sp = v => (v == null ? "—" : A.spct(v, 2));
-    const cl = v => (v > 0 ? "pos" : v < 0 ? "neg" : "");
-    const body = (b.groups || []).map(g => {
-      const rows = (g.rows || []).map(r => `<tr><td>${esc(r.code)} ${esc(r.name)}${/02513/.test(r.code) ? ` <span class="badge grey">结算比率按前一日结算暂估，待公布后校正</span>` : ""}${r.pnl_basis ? ` <span class="badge grey">${esc(r.pnl_basis)}</span>` : ""}</td><td class="num">${pct(r.w_book, 2)}</td><td class="num">${pct(r.w_unified, 2)}</td><td class="num ${cl(r.upl_pct)}">${sp(r.upl_pct)}</td></tr>`).join("");
-      return `<tr class="grp"><td colspan="4"><b>${esc(g.label)}</b>${g.id !== "demand_cash" && !(g.rows || []).length ? ' <span class="muted">（无）</span>' : ""}</td></tr>${rows}
-        <tr class="total"><td>${esc(g.label)}${g.id === "demand_cash" ? "" : " 小计"}</td><td class="num">${pct(g.w_book, 2)}</td><td class="num">${pct(g.w_unified, 2)}</td><td class="num ${cl(g.upl_pct)}">${sp(g.upl_pct)}</td></tr>`;
+  const u = d.unified, nav = d.nav;
+
+  /* NAV mini chart (inline SVG) */
+  function navChart(series) {
+    if (!series || series.length < 2) return "";
+    const w = 720, h = 160, pad = 8;
+    const vals = series.map(p => p.index);
+    let min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if (max - min < 1) { max += 0.5; min -= 0.5; }
+    const X = i => pad + (w - 2 * pad) * i / (series.length - 1);
+    const Y = v => h - pad - (h - 2 * pad) * (v - min) / (max - min);
+    const pts = series.map((p, i) => X(i).toFixed(1) + "," + Y(p.index).toFixed(1)).join(" ");
+    const last = series[series.length - 1];
+    return '<svg class="navchart" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-label="净值走势">'
+      + '<line x1="' + pad + '" y1="' + Y(100).toFixed(1) + '" x2="' + (w - pad) + '" y2="' + Y(100).toFixed(1) + '" class="base"/>'
+      + '<polyline points="' + pts + '" class="line"/>'
+      + '<circle cx="' + X(series.length - 1) + '" cy="' + Y(last.index).toFixed(1) + '" r="3.5" class="dot"/></svg>'
+      + '<div class="navchart-cap"><span>' + esc(series[0].date) + " · 100.00</span><span>" + esc(last.date) + " · " + fmt(last.index) + "</span></div>";
+  }
+
+  function holdingsTable(book) {
+    const rows = book.holdings.map(h => {
+      const note = h.note ? '<div class="h-note">' + esc(h.note) + "</div>" : "";
+      return "<tr>"
+        + '<td class="h-name"><span class="h-code">' + esc(h.code) + '</span> ' + esc(h.name)
+        + (h.accounts ? '<div class="h-acct">' + esc(h.accounts) + "账户</div>" : "") + note + "</td>"
+        + '<td class="num">' + fmt(h.shares, 0) + "</td>"
+        + '<td class="num">' + (h.cost == null ? "—" : esc(h.price_ccy || "") + fmt(h.cost)) + "</td>"
+        + '<td class="num">' + esc(h.price_ccy || "") + fmt(h.price) + "</td>"
+        + '<td class="num">' + money(h.mv, book.ccy_symbol) + "</td>"
+        + '<td class="num">' + pct(h.weight_book_pct) + '<div class="h-sub">统一 ' + pct(h.weight_unified_pct) + "</div></td>"
+        + '<td class="num ' + cls(h.pnl_pct) + '">' + (h.pnl_pct == null ? "—" : spct(h.pnl_pct)) + "</td>"
+        + "</tr>";
     }).join("");
-    const p = b.pnl || {};
-    return `<h4 style="margin:12px 0 6px;font-size:13px;font-weight:650;letter-spacing:.04em">当前仓位</h4><div class="tbl-wrap"><table class="holdings"><thead><tr><th>代码 · 名称</th><th>占本户</th><th>占统一</th><th>盈亏%</th></tr></thead><tbody>${body}</tbody></table></div>
-      <div class="mini">个股 + ETF 浮动盈亏 <b class="num ${cl(p.unrealized_pct)}">${sp(p.unrealized_pct)}</b> · 含分红 / 费用 / 现金等价合计 <b class="num ${cl(p.total_pct_of_cost)}">${sp(p.total_pct_of_cost)}</b>（相对个股 + ETF 成本）</div>`;
-  };
+    return '<div class="tbl-wrap"><table class="tbl"><thead><tr>'
+      + "<th>代码 / 名称</th><th>股数</th><th>成本</th><th>现价</th><th>市值</th><th>权重</th><th>浮盈亏</th>"
+      + "</tr></thead><tbody>" + rows + "</tbody></table></div>"
+      + '<p class="tbl-note">现价为 ' + esc(book.price_date) + " 收盘价 · " + esc(book.cash_note || "") + "</p>";
+  }
 
-  const books = `<section class="sec-markets">${A.secH("02", "分户持仓", d.mode, "仅权重与盈亏百分比", "markets")}
-    <div class="books-stack">${d.books.map(b => {
-      const sub = b.subtitle ? ` · ${esc(b.subtitle)}` : "";
-      const vp = b.vs_capital_pct;
-      const cls = vp > 0 ? "pos" : vp < 0 ? "neg" : "";
-      return `<div class="card market-card"><h3><span class="market-pill">${esc(A.bookTitle(b))}</span> ${modeBadge(b.mode)} <span class="sub">占统一 ${pct(b.share_of_unified_pct)}${sub} · 现金底 ≥${b.cash_floor_pct}%</span></h3>
-        <div class="mini">较本金 <b class="num ${cls}">${A.spct(vp, 2)}</b> · 当前权益 ${pct(b.equity_pct, 1)} / 现金 ${pct(b.cash_pct, 1)}${b.cash_equivalents_pct > 0 ? `（其中现金等价 ${pct(b.cash_equivalents_pct, 1)}）` : ""}</div>
-        ${holdPct(b)}
-      </div>`;
-    }).join("")}</div></section>`;
+  function marginBlock(m) {
+    if (!m) return "";
+    const chips = m.defense_lines_pct.map((L, i) => {
+      const dist = (m.guarantee_ratio_pct - L).toFixed(2);
+      return '<span class="chip' + (i === 0 ? " chip-first" : "") + '">防线 ' + L + '%<span class="chip-dist">缓冲 ' + dist + "pp</span></span>";
+    }).join("");
+    return '<div class="margin-box"><div class="margin-head"><span class="margin-title">' + esc(m.account) + " · 风险</span>"
+      + '<span class="asof">账本快照 ' + esc(m.as_of) + "</span></div>"
+      + '<div class="margin-kpis">'
+      + '<div class="item"><span class="lab">担保比例</span><span class="val warn">' + pct(m.guarantee_ratio_pct) + "</span></div>"
+      + '<div class="item"><span class="lab">仓位</span><span class="val">' + pct(m.position_pct, 1) + "</span></div>"
+      + "</div>"
+      + '<div class="chips">' + chips + "</div>"
+      + '<p class="margin-note">' + esc(m.note) + "</p></div>";
+  }
 
-  const limits = `<section class="sec-limits">${A.secH("03", "限额", d.mode, "当前仓位距硬线 / 不再加仓线", "markets")}
-    <div class="limits-block">${A.limitsHTML(d)}</div>
-  </section>`;
+  const themeRows = d.themes.map(t =>
+    '<div class="theme-row"><div class="theme-top"><span class="theme-name">' + esc(t.name) + '</span><span class="theme-w">' + pct(t.weight_pct) + '</span></div>'
+    + '<div class="bar"><div class="bar-fill" style="width:' + Math.min(100, t.weight_pct * 2.2) + '%"></div></div>'
+    + '<div class="theme-members">' + esc(t.members) + "</div></div>"
+  ).join("");
 
-  const risk = `<section class="sec-perf">${A.secH("04", "回撤阶梯与信用闸", d.mode, "", "perf")}
-    ${A.ladderHTML(d)}
-    ${A.creditGateHTML(d, "share")}
-  </section>`;
+  const bookSections = d.books.map(b =>
+    '<section class="sec"><h2>' + esc(b.name) + ' <span class="sec-sub">' + esc(b.broker) + "</span></h2>"
+    + '<div class="kpis">'
+    + '<div class="item"><span class="lab">总资产</span><span class="val">' + money(b.total, b.ccy_symbol) + "</span></div>"
+    + '<div class="item"><span class="lab">当日涨跌</span><span class="val ' + cls(b.day_change_pct) + '">' + spct(b.day_change_pct) + "</span></div>"
+    + '<div class="item"><span class="lab">权益 / 现金</span><span class="val">' + pct(b.equity_pct, 1) + " / " + pct(b.cash_pct, 1) + "</span></div>"
+    + "</div>"
+    + holdingsTable(b)
+    + marginBlock(b.margin)
+    + "</section>"
+  ).join("");
 
-  const foot = `<footer>
-    <p>分享版仅显示收益、回撤与权重百分比。估值日 ${esc(d.meta.as_of)}。</p>
-    <div class="big-disc">${esc(d.meta.disclaimer)}</div>
-  </footer>`;
+  app.innerHTML =
+    '<header class="hd"><div class="hd-title">' + esc(d.meta.title) + "</div>"
+    + '<div class="hd-meta">截至 ' + esc(d.meta.as_of) + " 收盘 · " + esc(d.meta.disclaimer) + "</div>"
+    + '<div class="hd-note">' + esc(d.meta.note) + "</div></header>"
 
-  const dShare = Object.assign({}, d, { meta: Object.assign({}, d.meta, { status_note: "" }) });
-  document.getElementById("app").innerHTML = A.banners(d, "share") + `<div class="wrap">${A.header(dShare, "分享版")}${hero}${books}${limits}${risk}${foot}</div>`;
-  A.initFactsheet(d);
+    + '<section class="sec"><h2>组合总览</h2>'
+    + '<div class="hero"><div class="hero-lab">净值指数（' + esc(nav.base_date) + " = 100）</div>"
+    + '<div class="hero-val">' + fmt(nav.series[nav.series.length - 1].index) + "</div>"
+    + '<div class="kpis">'
+    + '<div class="item"><span class="lab">当日涨跌</span><span class="val ' + cls(nav.day_change_pct) + '">' + spct(nav.day_change_pct) + "</span></div>"
+    + '<div class="item"><span class="lab">起算以来</span><span class="val ' + cls(nav.since_inception_pct) + '">' + spct(nav.since_inception_pct) + "</span></div>"
+    + '<div class="item"><span class="lab">组合总资产</span><span class="val">¥' + fmt(u.total_cny, 0) + "</span></div>"
+    + '<div class="item"><span class="lab">权益 / 现金</span><span class="val">' + pct(u.equity_pct, 1) + " / " + pct(u.cash_pct, 1) + "</span></div>"
+    + '<div class="item"><span class="lab">A股 / 美股</span><span class="val">' + pct(u.a_share_pct, 1) + " / " + pct(u.us_share_pct, 1) + "</span></div>"
+    + "</div>" + navChart(nav.series) + "</div></section>"
+
+    + '<section class="sec"><h2>主题分布 <span class="sec-sub">按统一口径权重</span></h2>' + themeRows + "</section>"
+
+    + bookSections
+
+    + '<footer class="ft"><div class="ft-title">口径与来源</div><p>' + esc(d.methodology) + "</p>"
+    + '<p class="ft-disc">' + esc(d.meta.disclaimer) + " · 本页为组合层展示，不含账户信息。</p></footer>";
 })();
