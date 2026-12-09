@@ -3,468 +3,337 @@ window.ALPHAMX_SHARE={
  "meta": {
   "title": "AlphaMx 科技创新组合",
   "title_en": "AlphaMx Science & Technology Innovation Portfolio",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-08",
   "disclaimer": "组合展示，非投资建议"
  },
  "mode": "live",
  "mode_label": "实盘",
  "performance": {
   "kind": "mtm_close",
-  "label": "两户正式持仓 · A股按 12/4 收盘（12/4 为参考暂定值 待定账覆盖；02513 结算比率暂估 待公布后校正；统一净值与回撤为参考待核 桶A暂停新买 限制未解除） · 美股按 12/3 美东收盘价计",
-  "methodology": "两户均为正式持仓口径。A股市场持仓以 PM 台账为准，按 12/4 收盘价计（12/4 为参考暂定值 待定账覆盖；02513 结算比率暂估 待公布后校正；统一净值与回撤为参考待核 桶A暂停新买 限制未解除）（11/10 港股通 02513 买入已按未交收明细回冲入账；300502 新易盛 余仓 11/3 清仓已入账；GC001 10/28–10/30、11/2–11/3 未回报、按未做暂记，现金留活期；费用按台账单列）。美股市场持仓以 PM 台账（12/3 美东收盘定账 + LMT 减半成交入账；SGOV 现金等价按市价法、分红按扣 10% 税后入账）为准，个股与配置仓 ETF 按 12/3 美东收盘价计，NVDA 已按收盘价计，SGOV 现金等价账面值随台账（按 12/3 美东收盘定账）。GEV GE Vernova 未建；未成交挂单不计。汇率：人民币中间价 2026-12-04（当日口径）；历史点保留当日所用汇率。⚑ 10/6 汇率口径切换属计量口径变化、非投资收益；回撤高点按 10/6 起序列计。现金口径（v1.2）：每户现金 = 活期 + 现金等价，净值只计一次。"
+  "label": "按 Eve 统一账本重建（2026-12-09 首发）· A股按 12/8 收盘价计 · 美股按 12/8 美东收盘价计 · 净值序列与回撤为原口径参考待核",
+  "methodology": "2026-12-09 按 Eve 统一账本重建，无逐只股数（美股）：A股持仓以统一账本记录的股数（含 2026-12-07 两融买入沪电股份 1000 股）按 2026-12-08 收盘价（东方财富妙想）计，智谱 02513.HK 按账本 12/6 隐含结算比率 0.8503 暂估；美股持仓以统一账本 2026-12-06 嘉信截图权重为起点、按 Sharadar 12/4→12/8 收盘价滚动，现金按账本现金金额不变滚动；统一汇总按美元兑人民币中间价 2026-12-08 的 6.7062 折算，A股户为总资产（毛）口径、含两融杠杆，权重为占毛资产比。账本没有的字段留空（—）；净值序列、回撤、主题桶与限额框架仍为原文件口径，待后续重建校准。组合展示，非投资建议。"
  },
  "fx_constraint": "外汇约束：A股市场资金无法快速划转至美股市场；两户现金各自独立、不可互相抵充。大账仅作合并计量与主题穿透，不假设跨境移资。",
  "unified": {
-  "equity_pct": 44.67,
-  "cash_pct": 55.33,
+  "equity_pct": 93.07,
+  "cash_pct": 6.93,
   "target_equity_pct": 81.09,
   "target_cash_pct": 18.91,
   "dd_pct": -5.46,
   "nav_index": 95.798,
-  "day_change_pct": -1.889,
+  "day_change_pct": 2.52,
   "vs_capital_pct": -4.169
  },
  "books": [
   {
    "label": "A股市场",
-   "subtitle": "方案 α",
+   "subtitle": "中信建投两户 · 统一账本",
    "market": "A股",
    "mode": "live",
-   "share_of_unified_pct": 52.56,
-   "cash_pct": 39.48,
-   "equity_pct": 60.52,
+   "share_of_unified_pct": 71.59,
+   "cash_pct": 8.02,
+   "equity_pct": 91.98,
    "cash_floor_pct": 2,
    "target_equity_pct": 92,
    "target_cash_pct": 8.0,
    "cash_equivalents_pct": 0.0,
-   "vs_capital_pct": -7.408,
-   "targets": [
-    {
-     "code": "300502",
-     "name": "新易盛",
-     "bucket": "A",
-     "weight_pct": 22,
-     "w_unified": 11.56,
-     "note": ""
-    },
-    {
-     "code": "300308",
-     "name": "中际旭创",
-     "bucket": "A",
-     "weight_pct": 18,
-     "w_unified": 9.46,
-     "note": ""
-    },
-    {
-     "code": "601138",
-     "name": "工业富联",
-     "bucket": "A",
-     "weight_pct": 20,
-     "w_unified": 10.51,
-     "note": ""
-    },
-    {
-     "code": "688041",
-     "name": "海光信息",
-     "bucket": "A",
-     "weight_pct": 16,
-     "w_unified": 8.41,
-     "note": ""
-    },
-    {
-     "code": "688008",
-     "name": "澜起科技",
-     "bucket": "A",
-     "weight_pct": 16,
-     "w_unified": 8.41,
-     "note": ""
-    }
-   ],
+   "vs_capital_pct": null,
+   "targets": [],
    "current": [
-    {
-     "code": "159981",
-     "name": "能源化工期货ETF（建信）",
-     "w_book": 0.62,
-     "w_unified": 0.32
-    },
-    {
-     "code": "159985",
-     "name": "豆粕期货ETF（华夏）",
-     "w_book": 0.86,
-     "w_unified": 0.45
-    },
-    {
-     "code": "510300",
-     "name": "沪深300ETF（华泰柏瑞）",
-     "w_book": 0.24,
-     "w_unified": 0.13
-    },
-    {
-     "code": "518880",
-     "name": "黄金ETF（华安）",
-     "w_book": 1.12,
-     "w_unified": 0.59
-    },
-    {
-     "code": "511260",
-     "name": "10年国债ETF（国泰）",
-     "w_book": 1.47,
-     "w_unified": 0.77
-    },
     {
      "code": "002463",
      "name": "沪电股份",
-     "w_book": 52.88,
-     "w_unified": 27.8
+     "w_book": 32.71,
+     "w_unified": 23.42
+    },
+    {
+     "code": "300857",
+     "name": "协创数据",
+     "w_book": 20.39,
+     "w_unified": 14.6
+    },
+    {
+     "code": "600711",
+     "name": "盛屯矿业",
+     "w_book": 20.03,
+     "w_unified": 14.34
+    },
+    {
+     "code": "002428",
+     "name": "云南锗业",
+     "w_book": 15.32,
+     "w_unified": 10.97
+    },
+    {
+     "code": "688002",
+     "name": "睿创微纳",
+     "w_book": 2.14,
+     "w_unified": 1.53
     },
     {
      "code": "02513.HK",
      "name": "智谱",
-     "w_book": 3.33,
-     "w_unified": 1.75
+     "w_book": 1.4,
+     "w_unified": 1.0
     }
    ],
    "groups": [
     {
      "id": "stock",
      "label": "个股",
-     "w_book": 56.21,
-     "w_unified": 29.55,
-     "upl_pct": 4.566,
+     "w_book": 91.99,
+     "w_unified": 65.86,
+     "upl_pct": -38.12,
      "rows": [
       {
        "code": "002463",
        "name": "沪电股份",
-       "w_book": 52.88,
-       "w_unified": 27.8,
-       "upl_pct": 7.119
+       "w_book": 32.71,
+       "w_unified": 23.42,
+       "upl_pct": -25.85
+      },
+      {
+       "code": "300857",
+       "name": "协创数据",
+       "w_book": 20.39,
+       "w_unified": 14.6,
+       "upl_pct": -69.63
+      },
+      {
+       "code": "600711",
+       "name": "盛屯矿业",
+       "w_book": 20.03,
+       "w_unified": 14.34,
+       "upl_pct": -30.85
+      },
+      {
+       "code": "002428",
+       "name": "云南锗业",
+       "w_book": 15.32,
+       "w_unified": 10.97,
+       "upl_pct": null,
+       "pnl_basis": "负成本（历史已兑现），盈亏%不适用"
+      },
+      {
+       "code": "688002",
+       "name": "睿创微纳",
+       "w_book": 2.14,
+       "w_unified": 1.53,
+       "upl_pct": -6.06
       },
       {
        "code": "02513.HK",
        "name": "智谱",
-       "w_book": 3.33,
-       "w_unified": 1.75,
-       "upl_pct": -24.162
+       "w_book": 1.4,
+       "w_unified": 1.0,
+       "upl_pct": -18.93
       }
      ]
-    },
-    {
-     "id": "etf",
-     "label": "配置仓 ETF",
-     "w_book": 4.31,
-     "w_unified": 2.27,
-     "upl_pct": -5.811,
-     "rows": [
-      {
-       "code": "159981",
-       "name": "能源化工期货ETF（建信）",
-       "w_book": 0.62,
-       "w_unified": 0.32,
-       "upl_pct": -6.273
-      },
-      {
-       "code": "159985",
-       "name": "豆粕期货ETF（华夏）",
-       "w_book": 0.86,
-       "w_unified": 0.45,
-       "upl_pct": -4.425
-      },
-      {
-       "code": "510300",
-       "name": "沪深300ETF（华泰柏瑞）",
-       "w_book": 0.24,
-       "w_unified": 0.13,
-       "upl_pct": -7.04
-      },
-      {
-       "code": "518880",
-       "name": "黄金ETF（华安）",
-       "w_book": 1.12,
-       "w_unified": 0.59,
-       "upl_pct": -13.878
-      },
-      {
-       "code": "511260",
-       "name": "10年国债ETF（国泰）",
-       "w_book": 1.47,
-       "w_unified": 0.77,
-       "upl_pct": 0.982
-      }
-     ]
-    },
-    {
-     "id": "cash_equiv",
-     "label": "现金等价",
-     "w_book": 0.0,
-     "w_unified": 0.0,
-     "upl_pct": null,
-     "rows": []
     },
     {
      "id": "demand_cash",
      "label": "活期现金",
-     "w_book": 39.48,
-     "w_unified": 20.75,
+     "w_book": 8.02,
+     "w_unified": 5.74,
      "upl_pct": null,
      "rows": []
     }
    ],
    "pnl": {
-    "unrealized_pct": 3.752,
-    "total_pct_of_cost": -13.777
+    "unrealized_pct": null,
+    "total_pct_of_cost": null
    }
   },
   {
    "label": "美股市场",
-   "subtitle": "v1.2d",
+   "subtitle": "嘉信 Individual · 统一账本权重口径",
    "market": "美股",
    "mode": "live",
-   "share_of_unified_pct": 47.44,
-   "cash_pct": 63.61,
-   "equity_pct": 36.39,
+   "share_of_unified_pct": 28.41,
+   "cash_pct": 4.2,
+   "equity_pct": 95.8,
    "cash_floor_pct": 2,
    "target_equity_pct": 69,
    "target_cash_pct": 31.0,
-   "cash_equivalents_pct": 31.51,
-   "vs_capital_pct": -0.304,
-   "targets": [
-    {
-     "code": "ETN",
-     "name": "Eaton",
-     "bucket": "B",
-     "weight_pct": 12,
-     "w_unified": 5.69,
-     "note": ""
-    },
-    {
-     "code": "HUBB",
-     "name": "Hubbell",
-     "bucket": "B",
-     "weight_pct": 10,
-     "w_unified": 4.74,
-     "note": ""
-    },
-    {
-     "code": "PWR",
-     "name": "Quanta Services",
-     "bucket": "B",
-     "weight_pct": 10,
-     "w_unified": 4.74,
-     "note": ""
-    },
-    {
-     "code": "GEV",
-     "name": "GE Vernova",
-     "bucket": "C",
-     "weight_pct": 12,
-     "w_unified": 5.69,
-     "note": "继续缓 · 目标 12% 保留 · 10/29 复判"
-    },
-    {
-     "code": "LMT",
-     "name": "Lockheed Martin",
-     "bucket": "D",
-     "weight_pct": 12,
-     "w_unified": 5.69,
-     "note": ""
-    },
-    {
-     "code": "NOC",
-     "name": "Northrop Grumman",
-     "bucket": "D",
-     "weight_pct": 10,
-     "w_unified": 4.74,
-     "note": ""
-    },
-    {
-     "code": "RTX",
-     "name": "RTX（仅防务）",
-     "bucket": "D",
-     "weight_pct": 3,
-     "w_unified": 1.42,
-     "note": "本窗观察仓 3% · 另 3% 挂 · 商用 0%"
-    }
-   ],
+   "cash_equivalents_pct": 0.0,
+   "vs_capital_pct": null,
+   "targets": [],
    "current": [
     {
-     "code": "ETN",
-     "name": "Eaton",
-     "w_book": 7.14,
-     "w_unified": 3.39
+     "code": "BRK/B",
+     "name": "Berkshire Hathaway B",
+     "w_book": 31.03,
+     "w_unified": 8.81
     },
     {
-     "code": "HUBB",
-     "name": "Hubbell",
-     "w_book": 2.74,
-     "w_unified": 1.3
+     "code": "QQQM",
+     "name": "Invesco 纳指100ETF",
+     "w_book": 20.61,
+     "w_unified": 5.85
     },
     {
-     "code": "LMT",
-     "name": "Lockheed Martin",
-     "w_book": 3.97,
-     "w_unified": 1.88
+     "code": "RKLB",
+     "name": "Rocket Lab",
+     "w_book": 8.19,
+     "w_unified": 2.33
     },
     {
-     "code": "NOC",
-     "name": "Northrop Grumman",
-     "w_book": 7.05,
-     "w_unified": 3.34
+     "code": "SPCX",
+     "name": "SpaceX",
+     "w_book": 7.26,
+     "w_unified": 2.06
     },
     {
-     "code": "RTX",
-     "name": "RTX（仅防务）",
-     "w_book": 3.22,
-     "w_unified": 1.53
+     "code": "MSFT",
+     "name": "Microsoft 微软",
+     "w_book": 6.84,
+     "w_unified": 1.94
     },
     {
-     "code": "PDBC",
-     "name": "Invesco 多元商品策略ETF",
-     "w_book": 0.64,
-     "w_unified": 0.3
-    },
-    {
-     "code": "IEF",
-     "name": "iShares 7–10年期美债ETF",
-     "w_book": 3.45,
-     "w_unified": 1.63
-    },
-    {
-     "code": "GLD",
-     "name": "SPDR 黄金ETF",
-     "w_book": 0.69,
-     "w_unified": 0.33
-    },
-    {
-     "code": "SPYM",
-     "name": "SPDR 标普500ETF（SPYM）",
-     "w_book": 1.47,
-     "w_unified": 0.7
+     "code": "AAPL",
+     "name": "Apple 苹果",
+     "w_book": 6.34,
+     "w_unified": 1.8
     },
     {
      "code": "NVDA",
      "name": "NVIDIA 英伟达",
-     "w_book": 6.04,
-     "w_unified": 2.87
+     "w_book": 4.66,
+     "w_unified": 1.32
+    },
+    {
+     "code": "AGLT",
+     "name": "Agility Robotics（原 CCXI 换股）",
+     "w_book": 4.13,
+     "w_unified": 1.17
+    },
+    {
+     "code": "GOOG",
+     "name": "Alphabet 谷歌",
+     "w_book": 3.61,
+     "w_unified": 1.03
+    },
+    {
+     "code": "IEF",
+     "name": "iShares 7–10年期美债ETF",
+     "w_book": 3.09,
+     "w_unified": 0.88
+    },
+    {
+     "code": "ANT",
+     "name": "Anthropic",
+     "w_book": 0.05,
+     "w_unified": 0.01
     }
    ],
    "groups": [
     {
      "id": "stock",
      "label": "个股",
-     "w_book": 30.15,
-     "w_unified": 14.3,
-     "upl_pct": 1.81,
+     "w_book": 72.11,
+     "w_unified": 20.47,
+     "upl_pct": 8.85,
      "rows": [
       {
-       "code": "ETN",
-       "name": "Eaton",
-       "w_book": 7.14,
-       "w_unified": 3.39,
-       "upl_pct": -16.699
+       "code": "BRK/B",
+       "name": "Berkshire Hathaway B",
+       "w_book": 31.03,
+       "w_unified": 8.81,
+       "upl_pct": 18.78
       },
       {
-       "code": "HUBB",
-       "name": "Hubbell",
-       "w_book": 2.74,
-       "w_unified": 1.3,
-       "upl_pct": -3.68
+       "code": "RKLB",
+       "name": "Rocket Lab",
+       "w_book": 8.19,
+       "w_unified": 2.33,
+       "upl_pct": -9.23
       },
       {
-       "code": "LMT",
-       "name": "Lockheed Martin",
-       "w_book": 3.97,
-       "w_unified": 1.88,
-       "upl_pct": 22.933
+       "code": "SPCX",
+       "name": "SpaceX",
+       "w_book": 7.26,
+       "w_unified": 2.06,
+       "upl_pct": -11.6
       },
       {
-       "code": "NOC",
-       "name": "Northrop Grumman",
-       "w_book": 7.05,
-       "w_unified": 3.34,
-       "upl_pct": 23.032
+       "code": "MSFT",
+       "name": "Microsoft 微软",
+       "w_book": 6.84,
+       "w_unified": 1.94,
+       "upl_pct": 24.27
       },
       {
-       "code": "RTX",
-       "name": "RTX（仅防务）",
-       "w_book": 3.22,
-       "w_unified": 1.53,
-       "upl_pct": 12.634
+       "code": "AAPL",
+       "name": "Apple 苹果",
+       "w_book": 6.34,
+       "w_unified": 1.8,
+       "upl_pct": 35.96
       },
       {
        "code": "NVDA",
        "name": "NVIDIA 英伟达",
-       "w_book": 6.04,
-       "w_unified": 2.87,
-       "upl_pct": -5.451
+       "w_book": 4.66,
+       "w_unified": 1.32,
+       "upl_pct": -18.46
+      },
+      {
+       "code": "AGLT",
+       "name": "Agility Robotics（原 CCXI 换股）",
+       "w_book": 4.13,
+       "w_unified": 1.17,
+       "upl_pct": -26.43
+      },
+      {
+       "code": "GOOG",
+       "name": "Alphabet 谷歌",
+       "w_book": 3.61,
+       "w_unified": 1.03,
+       "upl_pct": 3.83
+      },
+      {
+       "code": "ANT",
+       "name": "Anthropic",
+       "w_book": 0.05,
+       "w_unified": 0.01,
+       "upl_pct": 46.0
       }
      ]
     },
     {
      "id": "etf",
      "label": "配置仓 ETF",
-     "w_book": 6.24,
-     "w_unified": 2.96,
-     "upl_pct": -6.468,
+     "w_book": 23.7,
+     "w_unified": 6.73,
+     "upl_pct": 5.23,
      "rows": [
       {
-       "code": "PDBC",
-       "name": "Invesco 多元商品策略ETF",
-       "w_book": 0.64,
-       "w_unified": 0.3,
-       "upl_pct": -32.662
+       "code": "QQQM",
+       "name": "Invesco 纳指100ETF",
+       "w_book": 20.61,
+       "w_unified": 5.85,
+       "upl_pct": 5.78
       },
       {
        "code": "IEF",
        "name": "iShares 7–10年期美债ETF",
-       "w_book": 3.45,
-       "w_unified": 1.63,
-       "upl_pct": 0.994
-      },
-      {
-       "code": "GLD",
-       "name": "SPDR 黄金ETF",
-       "w_book": 0.69,
-       "w_unified": 0.33,
-       "upl_pct": -10.374
-      },
-      {
-       "code": "SPYM",
-       "name": "SPDR 标普500ETF（SPYM）",
-       "w_book": 1.47,
-       "w_unified": 0.7,
-       "upl_pct": -4.918
-      }
-     ]
-    },
-    {
-     "id": "cash_equiv",
-     "label": "现金等价",
-     "w_book": 31.51,
-     "w_unified": 14.95,
-     "upl_pct": -0.03,
-     "rows": [
-      {
-       "code": "SGOV",
-       "name": "iShares 0-3 Month Treasury Bond ETF",
-       "w_book": 31.51,
-       "w_unified": 14.95,
-       "upl_pct": -0.03,
-       "pnl_basis": "盯市"
+       "w_book": 3.09,
+       "w_unified": 0.88,
+       "upl_pct": 1.53
       }
      ]
     },
     {
      "id": "demand_cash",
      "label": "活期现金",
-     "w_book": 32.09,
-     "w_unified": 15.22,
+     "w_book": 4.2,
+     "w_unified": 1.19,
      "upl_pct": null,
      "rows": []
     }
    ],
    "pnl": {
-    "unrealized_pct": 0.289,
-    "total_pct_of_cost": -0.842
+    "unrealized_pct": 7.95,
+    "total_pct_of_cost": null
    }
   }
  ],
@@ -535,7 +404,7 @@ window.ALPHAMX_SHARE={
  "limits": [
   {
    "name": "统一权益（穿透）",
-   "current": 44.67,
+   "current": 93.07,
    "target": 81.09,
    "hard": 88,
    "no_add": 86,
@@ -543,11 +412,11 @@ window.ALPHAMX_SHARE={
    "unit": "%",
    "note": "v1.2 穿透口径：个股 / 行业·宽基股票 ETF 按 1.0，现金等价按 0；≥86% 不开新名字",
    "dist_target": 6.91,
-   "status": "green"
+   "status": "red"
   },
   {
    "name": "A股市场 现金 + 现金等价（分户）",
-   "current": 39.48,
+   "current": 8.02,
    "target": 8.0,
    "hard": 2,
    "no_add": null,
@@ -559,7 +428,7 @@ window.ALPHAMX_SHARE={
   },
   {
    "name": "美股市场 现金 + 现金等价（分户）",
-   "current": 63.61,
+   "current": 4.2,
    "target": 31.0,
    "hard": 2,
    "no_add": null,
@@ -570,21 +439,21 @@ window.ALPHAMX_SHARE={
    "status": "green"
   },
   {
-   "name": "单票最大（目标: 新易盛）",
-   "current": 27.8,
-   "target": 11.56,
+   "name": "单票最大（当前: 沪电股份）",
+   "current": 23.42,
+   "target": 23.42,
    "hard": 15,
    "no_add": 13.5,
    "dir": "max",
    "unit": "%",
    "note": "占统一净值",
    "dist_target": 3.44,
-   "status": "green"
+   "status": "red"
   },
   {
    "name": "A股市场 单票最大（002463 沪电股份）",
-   "current": 52.88,
-   "target": 52.88,
+   "current": 32.71,
+   "target": 32.71,
    "hard": 28,
    "no_add": 8,
    "dir": "max",
@@ -594,21 +463,21 @@ window.ALPHAMX_SHARE={
    "status": "red"
   },
   {
-   "name": "美股市场 单票最大（ETN Eaton）",
-   "current": 7.14,
-   "target": 7.14,
+   "name": "美股市场 单票最大（BRK/B Berkshire Hathaway B）",
+   "current": 31.03,
+   "target": 31.03,
    "hard": 16,
    "no_add": 8,
    "dir": "max",
    "unit": "%",
    "note": "v1.3（Maxwell 2026-10-12 19:57 确认）：信心档按挖掘记录认定，无记录一律估值型 8%（占本户净值）；超 8% BLOCK 加仓、存量不强制减；硬顶 A 28% / 美 16% / 统一 15% 照旧",
    "dist_target": 8.86,
-   "status": "green"
+   "status": "red"
   },
   {
    "name": "A股市场 商品期货 ETF 合计（v1.2 §4.4）",
-   "current": 1.47,
-   "target": 1.47,
+   "current": 0.0,
+   "target": 0.0,
    "hard": 10,
    "no_add": null,
    "dir": "max",
