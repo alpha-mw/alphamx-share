@@ -36,15 +36,15 @@ window.ALPHAMX_DASH = {
    },
    {
     "date": "2026-12-15",
-    "index": 100.04
+    "index": 99.79
    },
    {
     "date": "2026-12-16",
-    "index": 100.64
+    "index": 100.39
    }
   ],
-  "day_change_pct": 0.6,
-  "since_inception_pct": 0.64
+  "day_change_pct": 0.61,
+  "since_inception_pct": 0.39
  },
  "benchmarks": [
   {
@@ -200,6 +200,14 @@ window.ALPHAMX_DASH = {
     {
      "date": "2026-12-14",
      "index": 96.71
+    },
+    {
+     "date": "2026-12-15",
+     "index": 95.48
+    },
+    {
+     "date": "2026-12-16",
+     "index": 96.53
     }
    ]
   },
@@ -233,51 +241,59 @@ window.ALPHAMX_DASH = {
     {
      "date": "2026-12-14",
      "index": 98.08
+    },
+    {
+     "date": "2026-12-15",
+     "index": 97.26
+    },
+    {
+     "date": "2026-12-16",
+     "index": 99.19
     }
    ]
   }
  ],
  "unified": {
-  "equity_pct": 93.93,
-  "cash_pct": 6.07,
-  "a_share_pct": 71.51,
-  "us_share_pct": 28.49,
-  "day_change_pct": 0.6
+  "equity_pct": 93.92,
+  "cash_pct": 6.08,
+  "a_share_pct": 71.69,
+  "us_share_pct": 28.31,
+  "day_change_pct": 0.61
  },
  "themes": [
   {
    "name": "AI 算力与 PCB",
-   "weight_pct": 38.91,
+   "weight_pct": 39.01,
    "members": "沪电股份、协创数据、NVIDIA 英伟达"
   },
   {
    "name": "指数与防御",
-   "weight_pct": 15.44,
+   "weight_pct": 15.5,
    "members": "Berkshire Hathaway B、Invesco 纳指100ETF、iShares 美债ETF"
   },
   {
    "name": "资源",
-   "weight_pct": 14.26,
+   "weight_pct": 14.3,
    "members": "盛屯矿业"
   },
   {
    "name": "半导体材料与传感",
-   "weight_pct": 12.61,
+   "weight_pct": 12.63,
    "members": "云南锗业、睿创微纳"
   },
   {
    "name": "AI 模型与平台",
-   "weight_pct": 6.59,
+   "weight_pct": 6.56,
    "members": "智谱、Anthropic、Microsoft 微软、Alphabet 谷歌、Apple 苹果"
   },
   {
    "name": "商业航天与机器人",
-   "weight_pct": 6.11,
+   "weight_pct": 5.94,
    "members": "Rocket Lab、SpaceX、Agility Robotics"
   },
   {
    "name": "现金",
-   "weight_pct": 6.07,
+   "weight_pct": 6.08,
    "members": "A 股现金：两融账户为 2026-12-15 快照，普通账户为 2026-12-06 快照"
   }
  ],
@@ -298,7 +314,7 @@ window.ALPHAMX_DASH = {
      "accounts": "两融+普通",
      "note": "两户合并持有；含 2026-12-07 两融买入",
      "weight_book_pct": 32.69,
-     "weight_unified_pct": 23.38,
+     "weight_unified_pct": 23.44,
      "pnl_pct": -27.27
     },
     {
@@ -307,7 +323,7 @@ window.ALPHAMX_DASH = {
      "accounts": "两融",
      "note": "账面成本高于历史最高价，疑似转增后券商未调整成本口径，未核实；浮盈亏按账面成本计算",
      "weight_book_pct": 19.93,
-     "weight_unified_pct": 14.25,
+     "weight_unified_pct": 14.29,
      "pnl_pct": -70.86
     },
     {
@@ -316,7 +332,7 @@ window.ALPHAMX_DASH = {
      "accounts": "两融",
      "note": "",
      "weight_book_pct": 19.95,
-     "weight_unified_pct": 14.26,
+     "weight_unified_pct": 14.3,
      "pnl_pct": -32.4
     },
     {
@@ -325,7 +341,7 @@ window.ALPHAMX_DASH = {
      "accounts": "两融",
      "note": "负成本（历史已兑现），浮盈亏不列示",
      "weight_book_pct": 15.46,
-     "weight_unified_pct": 11.06,
+     "weight_unified_pct": 11.08,
      "pnl_pct": null
     },
     {
@@ -343,7 +359,7 @@ window.ALPHAMX_DASH = {
      "accounts": "普通",
      "note": "经港股通持有",
      "weight_book_pct": 1.64,
-     "weight_unified_pct": 1.17,
+     "weight_unified_pct": 1.18,
      "pnl_pct": -7.55
     }
    ],
@@ -365,92 +381,92 @@ window.ALPHAMX_DASH = {
    "id": "us",
    "name": "美股",
    "broker": "嘉信 Individual",
-   "equity_pct": 99.21,
-   "cash_pct": 0.79,
-   "day_change_pct": -0.25,
+   "equity_pct": 99.2,
+   "cash_pct": 0.8,
+   "day_change_pct": 0.01,
    "cash_note": "现金比例为 2026-12-09 嘉信截图扣除当日买入后的账本口径",
-   "price_date": "2026-12-14",
+   "price_date": "2026-12-16",
    "holdings": [
     {
      "code": "BRK/B",
      "name": "Berkshire Hathaway B",
-     "weight_book_pct": 30.67,
-     "weight_unified_pct": 8.73,
-     "pnl_pct": 15.49
+     "weight_book_pct": 30.76,
+     "weight_unified_pct": 8.71,
+     "pnl_pct": 14.83
     },
     {
      "code": "QQQM",
      "name": "Invesco 纳指100ETF",
-     "weight_book_pct": 20.37,
-     "weight_unified_pct": 5.81,
-     "pnl_pct": 2.89
+     "weight_book_pct": 20.77,
+     "weight_unified_pct": 5.88,
+     "pnl_pct": 3.99
     },
     {
      "code": "RKLB",
      "name": "Rocket Lab",
-     "weight_book_pct": 8.29,
-     "weight_unified_pct": 2.37,
-     "pnl_pct": -9.58
+     "weight_book_pct": 7.9,
+     "weight_unified_pct": 2.24,
+     "pnl_pct": -14.55
     },
     {
      "code": "SPCX",
      "name": "SpaceX",
-     "weight_book_pct": 8.03,
-     "weight_unified_pct": 2.29,
-     "pnl_pct": -3.86
+     "weight_book_pct": 8.11,
+     "weight_unified_pct": 2.3,
+     "pnl_pct": -3.69
     },
     {
      "code": "MSFT",
      "name": "Microsoft 微软",
-     "weight_book_pct": 6.24,
-     "weight_unified_pct": 1.77,
-     "pnl_pct": 11.58
+     "weight_book_pct": 6.21,
+     "weight_unified_pct": 1.76,
+     "pnl_pct": 10.04
     },
     {
      "code": "AAPL",
      "name": "Apple 苹果",
-     "weight_book_pct": 6.06,
-     "weight_unified_pct": 1.72,
-     "pnl_pct": 27.75
+     "weight_book_pct": 6.0,
+     "weight_unified_pct": 1.7,
+     "pnl_pct": 25.41
     },
     {
      "code": "NVDA",
      "name": "NVIDIA 英伟达",
-     "weight_book_pct": 4.5,
+     "weight_book_pct": 4.53,
      "weight_unified_pct": 1.28,
-     "pnl_pct": -22.37
+     "pnl_pct": -22.59
     },
     {
      "code": "AGLT",
      "name": "Agility Robotics",
-     "weight_book_pct": 5.12,
-     "weight_unified_pct": 1.45,
-     "pnl_pct": -10.51
+     "weight_book_pct": 4.93,
+     "weight_unified_pct": 1.4,
+     "pnl_pct": -14.58
     },
     {
      "code": "GOOG",
      "name": "Alphabet 谷歌",
-     "weight_book_pct": 6.71,
-     "weight_unified_pct": 1.92,
-     "pnl_pct": -4.25
+     "weight_book_pct": 6.74,
+     "weight_unified_pct": 1.91,
+     "pnl_pct": -4.65
     },
     {
      "code": "IEF",
      "name": "iShares 7-10年期美债ETF",
-     "weight_book_pct": 3.18,
-     "weight_unified_pct": 0.9,
-     "pnl_pct": 2.83
+     "weight_book_pct": 3.2,
+     "weight_unified_pct": 0.91,
+     "pnl_pct": 2.56
     },
     {
      "code": "ANT",
      "name": "Anthropic",
-     "weight_book_pct": 0.04,
+     "weight_book_pct": 0.05,
      "weight_unified_pct": 0.01,
-     "pnl_pct": 54.01
+     "pnl_pct": 64.25
     }
    ],
    "margin": null
   }
  ],
- "methodology": "持仓名单来自 Eve 统一账本（A 股为 2026-12-06 券商快照、2026-12-07 成交记录与 2026-12-15 两融快照；美股为 2026-12-09 嘉信截图与 2026-12-09 成交记录）。价格口径：A 股与港股通为 2026-12-16 收盘价（东方财富妙想），美股为 2026-12-14 美东收盘价（Sharadar）。本页为公开分享页，只展示净值指数与百分比（权重、浮盈亏、涨跌幅、比例），不展示股数、成本价、现价、市值与账户总额等绝对值；权重与浮盈亏百分比按统一账本口径计算。A 股现金比例：两融账户按 2026-12-15 快照，普通账户按 2026-12-06 快照。净值指数以 2026-12-07 = 100 起算（当日指数由真实持仓按当日收盘价回算），此前历史序列因口径不一致已剔除。基准对比：沪深300、中证500、创业板指按指数收盘点位（东方财富妙想）指数化；标普500与纳斯达克100 因指数本身无可交易收盘价序列，以 SPY、QQQ 的收盘价（Sharadar）代理指数化；全部基准与组合净值同以 2026-12-07 = 100 起算，不向前补历史。量化指标约定：基于净值日收益率序列计算，年化按 252 个交易日；年化波动率 = 日收益率标准差（样本）× √252；夏普比率 =（日收益率均值 − 无风险日利率）/ 日收益率标准差 × √252，无风险利率取年化 1.50%（固定约定，近似 1 年期低风险利率水平）；最大回撤为净值序列峰谷最大跌幅；相对基准超额收益 = 同区间组合涨幅 − 基准涨幅。样本纪律：净值点不足 21 个（即日收益率不足 20 个）时，量化指标区只显示积累中说明，不出数值；满 20 个交易日后自动开始展示（夏普、波动率、最大回撤、超额收益统一阈值）。云南锗业为负成本，浮盈亏不列示；协创数据账面成本口径存疑（见持仓备注）。组合展示，非投资建议。"
+ "methodology": "持仓名单来自 Eve 统一账本（A 股为 2026-12-06 券商快照、2026-12-07 成交记录与 2026-12-15 两融快照；美股为 2026-12-09 嘉信截图与 2026-12-09 成交记录）。价格口径：A 股与港股通为 2026-12-16 收盘价（东方财富妙想），美股为 2026-12-16 美东收盘价（Sharadar）。本页为公开分享页，只展示净值指数与百分比（权重、浮盈亏、涨跌幅、比例），不展示股数、成本价、现价、市值与账户总额等绝对值；权重与浮盈亏百分比按统一账本口径计算。A 股现金比例：两融账户按 2026-12-15 快照，普通账户按 2026-12-06 快照。净值指数以 2026-12-07 = 100 起算（当日指数由真实持仓按当日收盘价回算），此前历史序列因口径不一致已剔除。基准对比：沪深300、中证500、创业板指按指数收盘点位（东方财富妙想）指数化；标普500与纳斯达克100 因指数本身无可交易收盘价序列，以 SPY、QQQ 的收盘价（Sharadar）代理指数化；全部基准与组合净值同以 2026-12-07 = 100 起算，不向前补历史。量化指标约定：基于净值日收益率序列计算，年化按 252 个交易日；年化波动率 = 日收益率标准差（样本）× √252；夏普比率 =（日收益率均值 − 无风险日利率）/ 日收益率标准差 × √252，无风险利率取年化 1.50%（固定约定，近似 1 年期低风险利率水平）；最大回撤为净值序列峰谷最大跌幅；相对基准超额收益 = 同区间组合涨幅 − 基准涨幅。样本纪律：净值点不足 21 个（即日收益率不足 20 个）时，量化指标区只显示积累中说明，不出数值；满 20 个交易日后自动开始展示（夏普、波动率、最大回撤、超额收益统一阈值）。云南锗业为负成本，浮盈亏不列示；协创数据账面成本口径存疑（见持仓备注）。组合展示，非投资建议。"
 };
